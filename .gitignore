@@ -4,3 +4,4 @@ __pycache__/
 client/qdrant_storage/
 data/raw/
 .env
+CLAUDE.md
