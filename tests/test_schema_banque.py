@@ -38,3 +38,13 @@ def test_page_zero_rejetee():
 def test_unite_invalide_rejetee():
     with pytest.raises(ValidationError):
         ligne(unite="euros")
+
+def test_secteur_obligatoire():
+    with pytest.raises(ValidationError) as erreur:
+        LigneFinanciere(
+            societe="Attijariwafa Bank", exercice=2024,
+            etat="compte_de_resultat", poste="produit_net_bancaire",
+            valeur=1234.5, unite="millions_MAD",
+            document_source="2024.pdf", page=42,
+        )
+    assert erreur.value.errors()[0]["loc"] == ("secteur",)

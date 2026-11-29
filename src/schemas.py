@@ -38,7 +38,7 @@ class LigneFinanciere(BaseModel):
     """Représente 1 chiffre financier extrait et validé (format long)."""
 
     societe: str = Field(..., description="Nom de la société (ex: TGCC, LafargeHolcim)")
-    secteur: Literal["btp", "banque"] = "btp"
+    secteur: Literal["btp", "banque"]
     exercice: int = Field(..., ge=2000, le=2030, description="Année fiscale")
     periode: Literal["annuel", "semestriel"] = "annuel"
     etat: Literal["bilan", "compte_de_resultat", "flux_tresorerie", "annexe"]
