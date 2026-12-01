@@ -5,3 +5,5 @@ client/qdrant_storage/
 data/raw/
 .env
 CLAUDE.md
+essai_*
+data/processed/cache/

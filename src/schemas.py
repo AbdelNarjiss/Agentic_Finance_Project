@@ -30,6 +30,7 @@ PosteBanque = Literal[
     "resultat_net",
     "capitaux_propres",
     "total_actif",
+    "total_passif",
     "ratio_solvabilite",
 ]
 

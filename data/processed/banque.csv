@@ -1,0 +1,97 @@
+societe,secteur,exercice,periode,etat,poste,valeur,unite,document_source,page
+Banque Centrale Populaire,banque,2024,annuel,bilan,total_actif,542278560.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2023,annuel,bilan,total_actif,520245401.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,total_passif,542278560.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2023,annuel,bilan,total_passif,520245401.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,creances_clientele,287240813.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2023,annuel,bilan,creances_clientele,289685697.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,depots_clientele,388991374.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2023,annuel,bilan,depots_clientele,371636646.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,capitaux_propres,57167311.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2023,annuel,bilan,capitaux_propres,54559238.0,milliers_MAD,BCP/2024.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,compte_de_resultat,produit_net_bancaire,25601207.0,milliers_MAD,BCP/2024.pdf,31
+Banque Centrale Populaire,banque,2023,annuel,compte_de_resultat,produit_net_bancaire,22794774.0,milliers_MAD,BCP/2024.pdf,31
+Banque Centrale Populaire,banque,2024,annuel,compte_de_resultat,cout_du_risque,-6196439.0,milliers_MAD,BCP/2024.pdf,31
+Banque Centrale Populaire,banque,2023,annuel,compte_de_resultat,cout_du_risque,-5358228.0,milliers_MAD,BCP/2024.pdf,31
+Banque Centrale Populaire,banque,2024,annuel,compte_de_resultat,resultat_net,4966562.0,milliers_MAD,BCP/2024.pdf,31
+Banque Centrale Populaire,banque,2023,annuel,compte_de_resultat,resultat_net,4133337.0,milliers_MAD,BCP/2024.pdf,31
+Banque Centrale Populaire,banque,2025,annuel,bilan,total_actif,571244210.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,total_actif,542278560.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2025,annuel,bilan,total_passif,571244210.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,total_passif,542278560.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2025,annuel,bilan,creances_clientele,298800863.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,creances_clientele,287240813.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2025,annuel,bilan,depots_clientele,411879090.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,depots_clientele,388991374.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2025,annuel,bilan,capitaux_propres,57956029.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2024,annuel,bilan,capitaux_propres,57167311.0,milliers_MAD,BCP/2025.pdf,30
+Banque Centrale Populaire,banque,2025,annuel,compte_de_resultat,produit_net_bancaire,26985158.0,milliers_MAD,BCP/2025.pdf,31
+Banque Centrale Populaire,banque,2024,annuel,compte_de_resultat,produit_net_bancaire,25601207.0,milliers_MAD,BCP/2025.pdf,31
+Banque Centrale Populaire,banque,2025,annuel,compte_de_resultat,cout_du_risque,-5362624.0,milliers_MAD,BCP/2025.pdf,31
+Banque Centrale Populaire,banque,2024,annuel,compte_de_resultat,cout_du_risque,-6196439.0,milliers_MAD,BCP/2025.pdf,31
+Banque Centrale Populaire,banque,2025,annuel,compte_de_resultat,resultat_net,5621085.0,milliers_MAD,BCP/2025.pdf,31
+Banque Centrale Populaire,banque,2024,annuel,compte_de_resultat,resultat_net,4966562.0,milliers_MAD,BCP/2025.pdf,31
+Crédit du Maroc,banque,2024,annuel,bilan,total_actif,74050891.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,bilan,total_actif,67265338.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2024,annuel,bilan,total_passif,74050891.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,bilan,total_passif,67265338.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2024,annuel,bilan,creances_clientele,56622038.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,bilan,creances_clientele,51061669.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2024,annuel,bilan,depots_clientele,56997885.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,bilan,depots_clientele,51755426.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2024,annuel,bilan,capitaux_propres,7878853.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,bilan,capitaux_propres,7079907.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2024,annuel,compte_de_resultat,produit_net_bancaire,3303182.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,compte_de_resultat,produit_net_bancaire,2926916.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2024,annuel,compte_de_resultat,cout_du_risque,-398408.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,compte_de_resultat,cout_du_risque,-445294.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2024,annuel,compte_de_resultat,resultat_net,740949.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2023,annuel,compte_de_resultat,resultat_net,498225.0,milliers_MAD,CDM/2024.pdf,14
+Crédit du Maroc,banque,2025,annuel,bilan,total_actif,83728097.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,bilan,total_actif,74050891.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2025,annuel,bilan,total_passif,83728097.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,bilan,total_passif,74050891.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2025,annuel,bilan,creances_clientele,62862585.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,bilan,creances_clientele,56622038.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2025,annuel,bilan,depots_clientele,61228461.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,bilan,depots_clientele,56997885.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2025,annuel,bilan,capitaux_propres,8203010.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,bilan,capitaux_propres,7878853.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2025,annuel,compte_de_resultat,produit_net_bancaire,3568401.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,compte_de_resultat,produit_net_bancaire,3303182.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2025,annuel,compte_de_resultat,cout_du_risque,-383113.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,compte_de_resultat,cout_du_risque,-398408.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2025,annuel,compte_de_resultat,resultat_net,863551.0,milliers_MAD,CDM/2025.pdf,13
+Crédit du Maroc,banque,2024,annuel,compte_de_resultat,resultat_net,740949.0,milliers_MAD,CDM/2025.pdf,13
+CIH Bank,banque,2024,annuel,bilan,total_actif,140971389.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,bilan,total_actif,125433741.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2024,annuel,bilan,total_passif,140971389.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,bilan,total_passif,125433741.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2024,annuel,bilan,creances_clientele,101209734.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,bilan,creances_clientele,90754890.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2024,annuel,bilan,depots_clientele,84466604.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,bilan,depots_clientele,74159350.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2024,annuel,bilan,capitaux_propres,8437448.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,bilan,capitaux_propres,7543081.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2024,annuel,compte_de_resultat,produit_net_bancaire,4739507.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,compte_de_resultat,produit_net_bancaire,4468202.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2024,annuel,compte_de_resultat,cout_du_risque,-1071601.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,compte_de_resultat,cout_du_risque,-1280559.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2024,annuel,compte_de_resultat,resultat_net,966041.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2023,annuel,compte_de_resultat,resultat_net,776967.0,milliers_MAD,CIH/2024.pdf,14
+CIH Bank,banque,2025,annuel,bilan,total_actif,163688195.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2024,annuel,bilan,total_actif,140971389.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2025,annuel,bilan,total_passif,163688195.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2024,annuel,bilan,total_passif,140971389.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2025,annuel,bilan,creances_clientele,118137266.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2024,annuel,bilan,creances_clientele,101209734.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2025,annuel,bilan,depots_clientele,99499965.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2024,annuel,bilan,depots_clientele,84466604.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2025,annuel,bilan,capitaux_propres,10731487.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2024,annuel,bilan,capitaux_propres,8437448.0,milliers_MAD,CIH/2025.pdf,24
+CIH Bank,banque,2025,annuel,compte_de_resultat,produit_net_bancaire,5422526.0,milliers_MAD,CIH/2025.pdf,25
+CIH Bank,banque,2024,annuel,compte_de_resultat,produit_net_bancaire,4739507.0,milliers_MAD,CIH/2025.pdf,25
+CIH Bank,banque,2025,annuel,compte_de_resultat,cout_du_risque,-1209369.0,milliers_MAD,CIH/2025.pdf,25
+CIH Bank,banque,2024,annuel,compte_de_resultat,cout_du_risque,-1071601.0,milliers_MAD,CIH/2025.pdf,25
+CIH Bank,banque,2025,annuel,compte_de_resultat,resultat_net,1220478.0,milliers_MAD,CIH/2025.pdf,25
+CIH Bank,banque,2024,annuel,compte_de_resultat,resultat_net,966041.0,milliers_MAD,CIH/2025.pdf,25
