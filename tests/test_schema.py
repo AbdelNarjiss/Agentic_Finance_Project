@@ -24,6 +24,7 @@ def test_schema_rejette_poste_inconnu():
     with pytest.raises(ValidationError):
         LigneFinanciere(
             societe="TGCC",
+            secteur="btp",
             exercice=2025,
             etat="compte_de_resultat",
             poste="poste_inexistant",
