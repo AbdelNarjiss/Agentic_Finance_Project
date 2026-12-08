@@ -115,3 +115,37 @@ def test_constats_valides_gardes_apres_trois_essais():
     assert "reste confié au comité" in etat["note"]
     assert "Le climat est suivi." not in etat["note"]
     assert "écartés" in etat["alertes"][0]
+
+
+def test_rapport_manquant_arrete_avant_tout():
+    suite = []
+    graphe = construire_graphe(lambda c, e: suite.append(c), donnees,
+                               collecter=lambda: ["CIH/2025.pdf : 3 échecs"],
+                               parser=lambda: suite.append("parser"))
+    etat = graphe.invoke({"exercice": 2025})
+    assert suite == [] and etat["note"] == ""
+    assert etat["erreurs"] == ["CIH/2025.pdf : 3 échecs"]
+
+
+def test_ordre_de_la_preparation_et_indexation_en_panne():
+    suite = []
+
+    def indexer():
+        suite.append("indexer")
+        raise RuntimeError("modèle absent")
+
+    graphe = construire_graphe(
+        lambda c, e: BON, donnees,
+        collecter=lambda: suite.append("collecter") or [],
+        parser=lambda: suite.append("parser") or [], indexer=indexer)
+    etat = graphe.invoke({"exercice": 2025})
+    assert suite == ["collecter", "parser", "indexer"]
+    assert etat["note"] and etat["alertes"] == ["indexation : modèle absent"]
+
+
+def test_comparaison_limitee_aux_societes_choisies():
+    autres = [l.model_copy(update={"societe": "Crédit du Maroc"}) for l in donnees()]
+    graphe = construire_graphe(lambda c, e: BON, lambda: donnees() + autres)
+    etat = graphe.invoke({"exercice": 2025, "societes": ["CIH Bank"]})
+    assert {l.societe for l in etat["lignes"]} == {"CIH Bank"}
+    assert etat["note"] and "CDM" not in etat["note"]

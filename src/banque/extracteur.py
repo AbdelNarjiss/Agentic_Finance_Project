@@ -178,7 +178,7 @@ def extraire_avec_cache(chemin: Path, dossier: Path = CACHE) -> list[LigneFinanc
 
 
 def main(racine: Path = Path("data/raw/banque"),
-         sortie: Path = Path("data/processed/banque.csv")) -> None:
+         sortie: Path = Path("data/processed/banque.csv")) -> list[str]:
     lignes, erreurs = [], []
     for chemin in sorted(racine.glob("*/*.pdf")):
         try:
@@ -198,6 +198,7 @@ def main(racine: Path = Path("data/raw/banque"),
     print(f"{len(lignes)} lignes écrites dans {sortie}")
     for erreur in erreurs:
         print("ALERTE :", erreur)
+    return erreurs
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Graphe LangGraph : du dataset à la note comparative.
 
-    charger -> controler -> rediger -> verifier -> analyser -> controler_analyse -> assembler
+    collecter -> parser -> indexer -> charger -> controler -> rediger -> verifier -> analyser -> controler_analyse -> assembler
                    |            ^          |          ^               |
                    v            +----------+          +---------------+
                  alerte <------------------+   (erreurs : 3 essais au plus par boucle)
@@ -19,13 +19,14 @@ from typing import Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from src.agents import analyste, llm, stabilite
+from src.agents import analyste, collecteur, index, llm, stabilite
 from src.agents.faits import Fait, construire_faits
 from src.agents.note import assembler
 from src.agents.passages import Passage
 from src.agents.redacteur import construire_consigne
 from src.agents.verificateur import verifier_note
 from src.agents.verificateur_texte import Constat, verifier_analyse
+from src.banque import extracteur, tableau_ratios
 from src.banque.coherence import verifier_tout
 from src.banque.tableau_ratios import calculer_tableau, citer, lire_donnees
 from src.schemas import LigneFinanciere
@@ -35,6 +36,7 @@ ESSAIS_MAX = 3
 
 class Etat(TypedDict, total=False):
     exercice: int
+    societes: list[str]  # comparaison limitée à celles-ci ; toutes si absent
     lignes: list[LigneFinanciere]
     faits: list[Fait]
     manquants: list[str]
@@ -59,16 +61,36 @@ def construire_graphe(
     chercher: analyste.Recherche | None = None,
     lire_rapports: analyste.Lecture | None = None,
     themes_repris: Callable[[str, int], dict] | None = None,
+    collecter: Callable[[], list[str]] | None = None,
+    parser: Callable[[], list[str]] | None = None,
+    indexer: Callable[[], None] | None = None,
 ):
     """Graphe compilé ; les fonctions sont remplaçables pour les tests.
 
     Sans `chercher`, la note est produite sans analyse de texte.
     """
 
+    # préparation : sans fonction fournie, l'étape ne fait rien
+    def etape_collecter(etat: Etat) -> Etat:
+        return {"erreurs": collecter() if collecter else [], "essais": 0, "alertes": []}
+
+    def etape_parser(etat: Etat) -> Etat:
+        return {"erreurs": parser() if parser else []}
+
+    def etape_indexer(etat: Etat) -> Etat:
+        try:
+            if indexer:
+                indexer()
+        except Exception as erreur:  # la note chiffrée reste possible
+            return {"alertes": etat["alertes"] + [f"indexation : {erreur}"]}
+        return {}
+
     def charger(etat: Etat) -> Etat:
-        return {"lignes": lire(), "erreurs": [], "essais": 0, "brouillon": "",
+        choisies = etat.get("societes")
+        lignes = [l for l in lire() if not choisies or l.societe in choisies]
+        return {"lignes": lignes, "erreurs": [], "essais": 0, "brouillon": "",
                 "passages": {}, "reponses": {}, "analyses": {}, "partiels": {}, "erreurs_analyse": {},
-                "essais_analyse": 0, "alertes": []}
+                "essais_analyse": 0}
 
     def controler(etat: Etat) -> Etat:
         ecarts = verifier_tout(etat["lignes"])
@@ -178,6 +200,9 @@ def construire_graphe(
         return "analyser" if recommencer else "assembler"
 
     graphe = StateGraph(Etat)
+    graphe.add_node("collecter", etape_collecter)
+    graphe.add_node("parser", etape_parser)
+    graphe.add_node("indexer", etape_indexer)
     graphe.add_node("charger", charger)
     graphe.add_node("controler", controler)
     graphe.add_node("rediger", rediger)
@@ -186,7 +211,13 @@ def construire_graphe(
     graphe.add_node("controler_analyse", controler_analyse)
     graphe.add_node("assembler", finaliser)
     graphe.add_node("alerte", alerter)
-    graphe.add_edge(START, "charger")
+    graphe.add_edge(START, "collecter")
+    # un rapport manquant ou illisible arrête tout : pas de note partielle en silence
+    graphe.add_conditional_edges(
+        "collecter", lambda e: "alerte" if e["erreurs"] else "parser", ["parser", "alerte"])
+    graphe.add_conditional_edges(
+        "parser", lambda e: "alerte" if e["erreurs"] else "indexer", ["indexer", "alerte"])
+    graphe.add_edge("indexer", "charger")
     graphe.add_edge("charger", "controler")
     graphe.add_conditional_edges("controler", apres_controle, ["rediger", "alerte"])
     graphe.add_conditional_edges("rediger", apres_redaction, ["verifier", "alerte"])
@@ -200,16 +231,28 @@ def construire_graphe(
     return graphe.compile()
 
 
+def parser_banques() -> list[str]:
+    """Extraction des PDF (avec cache) puis tableau des ratios ; retourne les échecs."""
+    echecs = extracteur.main()
+    if not echecs:
+        tableau_ratios.main()
+    return echecs
+
+
+def preparation() -> dict:
+    """Fonctions réelles du graphe complet, des adresses à la note."""
+    return {"chercher": analyste.retrouver, "lire_rapports": analyste.lire_rapports,
+            "themes_repris": stabilite.themes_repris, "collecter": collecteur.lancer,
+            "parser": parser_banques, "indexer": index.main}
+
+
 def main() -> None:
     analyseur = argparse.ArgumentParser(description="Note comparative des banques")
     analyseur.add_argument("--exercice", type=int, default=2025)
     exercice = analyseur.parse_args().exercice
 
     sys.stdout.reconfigure(encoding="utf-8")
-    graphe = construire_graphe(chercher=analyste.retrouver,
-                               lire_rapports=analyste.lire_rapports,
-                               themes_repris=stabilite.themes_repris)
-    etat = graphe.invoke({"exercice": exercice})
+    etat = construire_graphe(**preparation()).invoke({"exercice": exercice})
     if not etat["note"]:
         print(f"ALERTE : aucune note produite (essais : {etat['essais']})")
         for erreur in etat["erreurs"]:

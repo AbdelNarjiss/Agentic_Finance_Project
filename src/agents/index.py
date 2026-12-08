@@ -23,7 +23,10 @@ Encodeur = Callable[[list[str]], list[list[float]]]
 def _modele():
     from sentence_transformers import SentenceTransformer  # import lent
 
-    return SentenceTransformer(MODELE, device="cpu")
+    try:  # copie locale d'abord : pas de dépendance au réseau en démonstration
+        return SentenceTransformer(MODELE, device="cpu", local_files_only=True)
+    except OSError:  # tout premier lancement : téléchargement
+        return SentenceTransformer(MODELE, device="cpu")
 
 
 def encoder(textes: list[str]) -> list[list[float]]:
