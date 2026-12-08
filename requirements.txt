@@ -6,3 +6,5 @@ google-genai
 langgraph
 chromadb
 sentence-transformers
+streamlit
+reportlab
