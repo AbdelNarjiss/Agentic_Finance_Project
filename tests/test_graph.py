@@ -1,6 +1,9 @@
 """Parcours du graphe avec un faux LLM."""
 
+import json
+
 from src.agents.llm import ErreurLLM
+from src.agents.passages import Passage
 from src.graph import ESSAIS_MAX, construire_graphe
 from src.schemas import LigneFinanciere
 
@@ -71,3 +74,44 @@ def test_llm_indisponible():
     assert len(appels) == 1 and etat["essais"] == 1
     assert etat["erreurs"] == ["LLM : quota dépassé"]
     assert etat["note"] == ""
+
+
+EXTRAIT = "Le comité des risques suit le risque de crédit de la banque."
+ANALYSE = json.dumps([{
+    "theme": "credit", "constat": "Le suivi du risque de crédit reste confié au comité.",
+    "preuves": [{"id": "P1", "citation": EXTRAIT}, {"id": "P2", "citation": EXTRAIT}]}])
+
+
+def chercher(societe, exercice):
+    return {f"P{i}": Passage(societe, annee, f"CIH/{annee}.pdf", 7, EXTRAIT)
+            for i, annee in enumerate((exercice - 1, exercice), 1)}
+
+
+def lancer_avec_analyse(reponses):
+    suite = iter(reponses)
+    graphe = construire_graphe(lambda c, e: next(suite), donnees, chercher)
+    return graphe.invoke({"exercice": 2025})
+
+
+def test_analyse_rejetee_puis_acceptee():
+    etat = lancer_avec_analyse([BON, "pas du JSON", ANALYSE])
+    assert etat["essais_analyse"] == 2 and etat["alertes"] == []
+    assert "[CIH/2024.pdf p.7]" in etat["note"]
+
+
+def test_analyse_en_echec_la_note_sort_quand_meme():
+    etat = lancer_avec_analyse([BON] + ["[]"] * ESSAIS_MAX)
+    assert etat["essais_analyse"] == ESSAIS_MAX
+    assert "Analyse de texte non disponible." in etat["note"]
+    assert etat["note"].rstrip().endswith("pas un conseil en investissement.")
+    assert etat["alertes"]
+
+
+def test_constats_valides_gardes_apres_trois_essais():
+    melange = json.dumps(json.loads(ANALYSE) + [{
+        "theme": "climat", "constat": "Le climat est suivi.", "preuves": []}])
+    etat = lancer_avec_analyse([BON] + [melange] * ESSAIS_MAX)
+    assert etat["essais_analyse"] == ESSAIS_MAX
+    assert "reste confié au comité" in etat["note"]
+    assert "Le climat est suivi." not in etat["note"]
+    assert "écartés" in etat["alertes"][0]
