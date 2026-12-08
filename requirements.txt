@@ -1,0 +1,4 @@
+pydantic
+pdfplumber
+pypdfium2
+pytest<8.4

@@ -1,0 +1,31 @@
+societe,secteur,exercice,ratio,valeur,sources
+Banque Centrale Populaire,banque,2024,croissance_pnb,0.12311738646761754,produit_net_bancaire 2024 : BCP/2024.pdf p.31 | produit_net_bancaire 2023 : BCP/2024.pdf p.31
+Banque Centrale Populaire,banque,2024,credits_sur_depots,0.7384246340639934,creances_clientele 2024 : BCP/2024.pdf p.30 | depots_clientele 2024 : BCP/2024.pdf p.30
+Banque Centrale Populaire,banque,2024,cout_du_risque_sur_creances,0.021572279145443025,cout_du_risque 2024 : BCP/2024.pdf p.31 | creances_clientele 2024 : BCP/2024.pdf p.30
+Banque Centrale Populaire,banque,2024,roe,0.08687765635854379,resultat_net 2024 : BCP/2024.pdf p.31 | capitaux_propres 2024 : BCP/2024.pdf p.30
+Banque Centrale Populaire,banque,2024,roa,0.009158691429733088,resultat_net 2024 : BCP/2024.pdf p.31 | total_actif 2024 : BCP/2024.pdf p.30
+Banque Centrale Populaire,banque,2025,croissance_pnb,0.054058037185512386,produit_net_bancaire 2025 : BCP/2025.pdf p.31 | produit_net_bancaire 2024 : BCP/2025.pdf p.31
+Banque Centrale Populaire,banque,2025,credits_sur_depots,0.7254577138159648,creances_clientele 2025 : BCP/2025.pdf p.30 | depots_clientele 2025 : BCP/2025.pdf p.30
+Banque Centrale Populaire,banque,2025,cout_du_risque_sur_creances,0.017947150306590647,cout_du_risque 2025 : BCP/2025.pdf p.31 | creances_clientele 2025 : BCP/2025.pdf p.30
+Banque Centrale Populaire,banque,2025,roe,0.09698878782740619,resultat_net 2025 : BCP/2025.pdf p.31 | capitaux_propres 2025 : BCP/2025.pdf p.30
+Banque Centrale Populaire,banque,2025,roa,0.009840073477506232,resultat_net 2025 : BCP/2025.pdf p.31 | total_actif 2025 : BCP/2025.pdf p.30
+CIH Bank,banque,2024,croissance_pnb,0.060719054331026215,produit_net_bancaire 2024 : CIH/2024.pdf p.14 | produit_net_bancaire 2023 : CIH/2024.pdf p.14
+CIH Bank,banque,2024,credits_sur_depots,1.1982218913406297,creances_clientele 2024 : CIH/2024.pdf p.14 | depots_clientele 2024 : CIH/2024.pdf p.14
+CIH Bank,banque,2024,cout_du_risque_sur_creances,0.010587924280089502,cout_du_risque 2024 : CIH/2024.pdf p.14 | creances_clientele 2024 : CIH/2024.pdf p.14
+CIH Bank,banque,2024,roe,0.11449445377322622,resultat_net 2024 : CIH/2024.pdf p.14 | capitaux_propres 2024 : CIH/2024.pdf p.14
+CIH Bank,banque,2024,roa,0.006852745133978924,resultat_net 2024 : CIH/2024.pdf p.14 | total_actif 2024 : CIH/2024.pdf p.14
+CIH Bank,banque,2025,croissance_pnb,0.14411182428889757,produit_net_bancaire 2025 : CIH/2025.pdf p.25 | produit_net_bancaire 2024 : CIH/2025.pdf p.25
+CIH Bank,banque,2025,credits_sur_depots,1.187309623676752,creances_clientele 2025 : CIH/2025.pdf p.24 | depots_clientele 2025 : CIH/2025.pdf p.24
+CIH Bank,banque,2025,cout_du_risque_sur_creances,0.010236981444957428,cout_du_risque 2025 : CIH/2025.pdf p.25 | creances_clientele 2025 : CIH/2025.pdf p.24
+CIH Bank,banque,2025,roe,0.11372869388929978,resultat_net 2025 : CIH/2025.pdf p.25 | capitaux_propres 2025 : CIH/2025.pdf p.24
+CIH Bank,banque,2025,roa,0.0074561149629635785,resultat_net 2025 : CIH/2025.pdf p.25 | total_actif 2025 : CIH/2025.pdf p.24
+Crédit du Maroc,banque,2024,croissance_pnb,0.1285537405241558,produit_net_bancaire 2024 : CDM/2024.pdf p.14 | produit_net_bancaire 2023 : CDM/2024.pdf p.14
+Crédit du Maroc,banque,2024,credits_sur_depots,0.9934059483084329,creances_clientele 2024 : CDM/2024.pdf p.14 | depots_clientele 2024 : CDM/2024.pdf p.14
+Crédit du Maroc,banque,2024,cout_du_risque_sur_creances,0.007036270930410523,cout_du_risque 2024 : CDM/2024.pdf p.14 | creances_clientele 2024 : CDM/2024.pdf p.14
+Crédit du Maroc,banque,2024,roe,0.094042749623581,resultat_net 2024 : CDM/2024.pdf p.14 | capitaux_propres 2024 : CDM/2024.pdf p.14
+Crédit du Maroc,banque,2024,roa,0.010005943075013101,resultat_net 2024 : CDM/2024.pdf p.14 | total_actif 2024 : CDM/2024.pdf p.14
+Crédit du Maroc,banque,2025,croissance_pnb,0.08029197301268898,produit_net_bancaire 2025 : CDM/2025.pdf p.13 | produit_net_bancaire 2024 : CDM/2025.pdf p.13
+Crédit du Maroc,banque,2025,credits_sur_depots,1.026688960873931,creances_clientele 2025 : CDM/2025.pdf p.13 | depots_clientele 2025 : CDM/2025.pdf p.13
+Crédit du Maroc,banque,2025,cout_du_risque_sur_creances,0.006094451890580064,cout_du_risque 2025 : CDM/2025.pdf p.13 | creances_clientele 2025 : CDM/2025.pdf p.13
+Crédit du Maroc,banque,2025,roe,0.1052724548671768,resultat_net 2025 : CDM/2025.pdf p.13 | capitaux_propres 2025 : CDM/2025.pdf p.13
+Crédit du Maroc,banque,2025,roa,0.010313754055583038,resultat_net 2025 : CDM/2025.pdf p.13 | total_actif 2025 : CDM/2025.pdf p.13
