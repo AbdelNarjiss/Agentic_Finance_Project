@@ -1,4 +1,5 @@
 from typing import Any
+from src.schemas import LigneFinanciere
 
 
 def _resultat(nom_regle: str, valeur_a: float, valeur_b: float, tolerance: float = 1e-2) -> dict[str, Any]:
@@ -61,3 +62,27 @@ def verifier_coherence_inter_rapports(
         valeur_n_moins_1_rapport_courant,
         tolerance,
     )
+def verifier_coherence_dataset(lignes: list[LigneFinanciere], tolerance: float = 1.0) -> list[dict[str, Any]]:
+    """
+    Applique les règles de cohérence BTP sur un dataset complet (list[LigneFinanciere]).
+    Retourne uniquement la liste des écarts détectés (vide si tout est cohérent).
+    """
+    ecarts: list[dict[str, Any]] = []
+
+    # Regroupement par (societe, exercice)
+    groupes: dict[tuple[str, int], dict[str, float]] = {}
+    for ligne in lignes:
+        if ligne.secteur != "btp":
+            continue
+        cle = (ligne.societe, ligne.exercice)
+        groupes.setdefault(cle, {})[ligne.poste] = ligne.valeur
+
+    for (societe, exercice), postes in groupes.items():
+        # Règle 1 : Total Actif == Total Passif
+        if "total_actif" in postes and "total_passif" in postes:
+            res = verifier_actif_egal_passif(postes["total_actif"], postes["total_passif"], tolerance)
+            if res["statut"] == "ERREUR":
+                res.update({"societe": societe, "exercice": exercice})
+                ecarts.append(res)
+
+    return ecarts

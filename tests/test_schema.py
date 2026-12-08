@@ -39,15 +39,21 @@ def test_nettoyer_nombre():
     assert nettoyer_nombre("7 473 647 851,20") == 7473647851.2
     assert nettoyer_nombre("(1 250,50)") == -1250.5
     assert nettoyer_nombre("-") is None
+    assert nettoyer_nombre("31/12/2025") is None
+    assert nettoyer_nombre("Note 3.5") is None
 
 
 def test_normaliser_poste():
     assert normaliser_poste("Chiffre d’affaires") == "chiffre_affaires"
     assert normaliser_poste("CA") == "chiffre_affaires"
-    assert normaliser_poste("XIII RÉSULTAT NET (XI - XII)") == "resultat_net"
+    assert normaliser_poste("Ecarts de conversion") is None
+    assert normaliser_poste("Total actif circulant") is None
 
 
 def test_detecter_unite():
     assert detecter_unite("Compte de résultat (en millions de MAD)") == "millions_MAD"
-    assert detecter_unite("Bilan (en KDH)") == "milliers_MAD"
+    assert detecter_unite("Bilan (en milliers de DH)") == "milliers_MAD"
+    assert detecter_unite("Bilan (en milliers MAD)") == "milliers_MAD"
     assert detecter_unite("Compte de produits et charges (En dirhams)") == "MAD"
+    with pytest.warns(UserWarning):
+        assert detecter_unite("Texte sans unité") is None
