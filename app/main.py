@@ -19,8 +19,9 @@ import pandas as pd
 
 from app.donnees import (PageIllisible, charger_dataset, image_page_surlignee, lire_ratios,
                          sources_de, tableau_comparatif, valeur_de)
-from app.fiche import (RANG_MIN, chiffres_cles, lire_dataset, nombre, phrases, pourcentage,
+from app.fiche import (RANG_MIN, points, chiffres_cles, lire_dataset, nombre, phrases, pourcentage,
                        rangs, tableau_ratios, vigilance)
+from app import theme
 from app.graphiques import series
 from app.export_pdf import exporter
 from src.agents.collecteur import lire_sources
@@ -204,7 +205,8 @@ def onglet_note() -> None:
                            f"{nom}.pdf", "application/pdf", type="primary")
         st.download_button("Télécharger le Markdown", avec_liens,
                            f"{nom}.md", "text/markdown")
-    st.markdown(avec_liens)
+    with st.container(key="panneau_note"):
+        st.markdown(avec_liens)
 
 
 def legende_surlignage(valeurs: dict[str, float | None], comptes: dict[float, int]) -> str:
@@ -224,7 +226,7 @@ def onglet_graphiques() -> None:
               if l["societe"] in st.session_state["societes"]]
     graphiques = series(lignes, EXERCICE, avec_precedent=not seul)
     st.caption(f"Valeurs des ratios, exercice {EXERCICE}"
-               + ("" if seul else f" (gris : {EXERCICE - 1}, noir : {EXERCICE})") + ".")
+               + ("" if seul else f" (brun : {EXERCICE - 1}, ambre : {EXERCICE})") + ".")
     tracer(graphiques, seul)
 
 
@@ -237,7 +239,7 @@ def tracer(graphiques: list[dict], seul: bool) -> None:
                 tableau = pd.DataFrame(
                     {str(a): {s: v.get(a) for s, v in graphique["valeurs"].items()}
                      for a in graphique["annees"]})
-                st.bar_chart(tableau, color=["#000000"] if seul else ["#b5b5b5", "#000000"],
+                st.bar_chart(tableau, color=["#f5a524"] if seul else ["#5c4a24", "#f5a524"],
                              height=220, stack=False)
 
 
@@ -264,13 +266,16 @@ def onglet_fiche() -> None:
 
     cles = chiffres_cles(lire_dataset(profil.donnees), secteur, societe, EXERCICE, avec_precedent)
     for colonne, cle in zip(st.columns(len(cles) or 1), cles):
-        with colonne.container(border=True):
-            st.metric(cle["libelle"], nombre(cle["valeur"]),
-                      pourcentage(cle["variation"]) if cle["variation"] is not None else None,
-                      delta_color="off")
+        with colonne.container():
             document, page = cle["source"]
-            st.caption(f"{cle['unite']} · " + (f"[{document} p.{page}]({liens[document]}#page={page})"
-                                               if document in liens else f"{document} p.{page}"))
+            variation = cle["variation"]
+            st.markdown(theme.carte(
+                cle["libelle"], nombre(cle["valeur"]),
+                (f"{'▲' if variation > 0 else '▼' if variation < 0 else '■'} "
+                 f"{pourcentage(variation)}") if variation is not None else "",
+                theme.AMBRE if variation else theme.MUET, cle["unite"]), unsafe_allow_html=True)
+            st.caption(f"[{document} p.{page}]({liens[document]}#page={page})"
+                       if document in liens else f"{document} p.{page}")
     constats = phrases(ratios, societe, EXERCICE, position, avec_precedent)
     if constats:
         st.markdown("\n".join(f"- {c}" for c in constats))
@@ -340,33 +345,65 @@ def onglet_sources() -> None:
                 st.warning(str(erreur))
 
 
+def onglet_vue() -> None:
+    """Vue d'ensemble : une carte par société, puis le classement de chaque ratio."""
+    secteur, societes = st.session_state["secteur"], st.session_state["societes"]
+    seul, unique = st.session_state["seul"], st.session_state["unique"]
+    ratios = [l for l in lire_ratios(SECTEURS[secteur].ratios) if l["societe"] in societes
+              and not (seul and l["ratio"].startswith("croissance_"))]
+    position = {} if unique else rangs(ratios, societes, EXERCICE)
+    valeurs = {(l["societe"], l["ratio"], int(l["exercice"])): float(l["valeur"])
+               for l in ratios if l["valeur"]}
+    for colonne, societe in zip(st.columns(len(societes)), societes):
+        actuel = valeurs.get((societe, "roe", EXERCICE))
+        if actuel is None:
+            continue
+        avant = valeurs.get((societe, "roe", EXERCICE - 1))
+        fleche, couleur = theme.sens("roe", avant, actuel) if avant is not None and not seul             else ("", theme.MUET)
+        variation = (f"{fleche} {points((actuel - avant) * 100)}"
+                     if avant is not None and not seul else "")
+        rang = position.get("roe", {}).get(societe)
+        pied = f"rang {rang[0]} sur {rang[1]} (du plus élevé)" if rang else ""
+        colonne.markdown(theme.carte(f"{noms(societe)[0]} · ROE {EXERCICE}",
+                                     formater(actuel, "roe"), variation, couleur, pied),
+                         unsafe_allow_html=True)
+    if unique:
+        st.caption("Une seule société : ouvrez sa fiche ou son analyse dans le menu.")
+        return
+    st.markdown("**Classement par ratio**")
+    cartes = [theme.classement(ratios, societes, EXERCICE, r) for r in RATIOS]
+    for rang_ligne in range(0, len([c for c in cartes if c]), 3):
+        for colonne, html in zip(st.columns(3), [c for c in cartes if c][rang_ligne:rang_ligne + 3]):
+            colonne.markdown(html, unsafe_allow_html=True)
+
+
 def ecran_resultat() -> None:
-    st.title("Résultats")
-    if st.session_state["unique"]:
-        st.write(f"**{st.session_state['societes'][0]}** : exercices {EXERCICE - 1} et {EXERCICE}")
+    unique, seul = st.session_state["unique"], st.session_state["seul"]
+    secteur, societes = st.session_state["secteur"], st.session_state["societes"]
+    vues = {"Vue d'ensemble": onglet_vue, "Fiches": onglet_fiche,
+            "Analyse" if unique else "Note comparative": onglet_note,
+            "Graphiques": onglet_graphiques, "Preuves": onglet_sources}
+    with st.sidebar:
+        st.markdown('<div class="marque">COMPARATIF</div>', unsafe_allow_html=True)
+        vue = st.radio("Navigation", list(vues), label_visibility="collapsed", key="vue")
+        st.write("")
+        if st.button("← Nouvelle analyse"):
+            aller("menu")
+    ratios = [l for l in lire_ratios(SECTEURS[secteur].ratios) if l["societe"] in societes]
+    st.markdown(theme.bandeau(ratios, societes, EXERCICE, not seul), unsafe_allow_html=True)
+    if unique:
+        st.title(f"{societes[0]} · {EXERCICE - 1} et {EXERCICE}")
     else:
-        st.write(f"Exercice **{EXERCICE}** : " + ", ".join(st.session_state["societes"])
-                 + (" (sans comparaison avec l'année précédente)"
-                    if st.session_state["seul"] else ""))
-    if st.button("← Nouvelle analyse"):
-        aller("menu")
+        st.title(" · ".join(noms(s)[0] for s in societes)
+                 + (f" · {EXERCICE} uniquement" if seul else f" · {EXERCICE}"))
     for alerte in st.session_state.get("alertes", []):
         st.warning(alerte)
-    note, fiche, graphiques, sources = st.tabs(
-        ["Analyse de la société" if st.session_state["unique"] else "Note comparative",
-         "Fiche société", "Graphiques", "Ratios et sources"])
-    with note:
-        onglet_note()
-    with fiche:
-        onglet_fiche()
-    with graphiques:
-        onglet_graphiques()
-    with sources:
-        onglet_sources()
+    vues[vue]()
 
 
 def main() -> None:
-    st.set_page_config(page_title="Comparatif des sociétés cotées", layout="centered")
+    st.set_page_config(page_title="Comparatif des sociétés cotées", layout="wide")
+    theme.injecter()
     ecrans = {"menu": ecran_menu, "traitement": ecran_traitement, "resultat": ecran_resultat}
     ecrans[st.session_state.get("ecran", "menu")]()
 
