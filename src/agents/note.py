@@ -33,10 +33,28 @@ def tableau(faits: list[Fait], exercice: int) -> str:
     return "\n".join(lignes)
 
 
-def sources(faits: list[Fait], exercice: int) -> str:
+def tableau_unique(faits: list[Fait], exercice: int) -> str:
+    """Une société : valeurs N-1 et N côte à côte, sens de la variation calculé par le code."""
+    valeurs = {(f.ratio, f.exercice): f for f in faits}
+    lignes = [f"| Ratio | {exercice - 1} | {exercice} | Variation |", "|---|---|---|---|"]
+    for ratio, (libelle, *_) in RATIOS.items():
+        avant, apres = valeurs.get((ratio, exercice - 1)), valeurs.get((ratio, exercice))
+        if not (avant or apres):
+            continue
+        if avant and apres:
+            sens = ("stable" if avant.affichage == apres.affichage
+                    else "en hausse" if apres.valeur > avant.valeur else "en baisse")
+        else:
+            sens = "n.d."
+        lignes.append(f"| {libelle} | {avant.affichage if avant else 'n.d.'} | "
+                      f"{apres.affichage if apres else 'n.d.'} | {sens} |")
+    return "\n".join(lignes)
+
+
+def sources(faits: list[Fait], exercice: int, tous: bool = False) -> str:
     return "\n".join(
-        f"- {noms(f.societe)[0]}, {f.libelle} : {f.citation}"
-        for f in faits if f.exercice == exercice
+        f"- {noms(f.societe)[0]}, {f.libelle}{f' {f.exercice}' if tous else ''} : {f.citation}"
+        for f in faits if tous or f.exercice == exercice
     )
 
 
@@ -91,14 +109,19 @@ def assembler(brouillon: str, faits: list[Fait], exercice: int,
               analyses: dict[str, list[Constat]] | None = None,
               repris: dict[str, dict[str, Preuve]] | None = None,
               pluriel: str = "banques", precautions: tuple = (),
-              seul: bool = False) -> str:
+              seul: bool = False, unique: bool = False) -> str:
     """Note complète au format Markdown, terminée par l'avertissement."""
+    if unique:
+        titre = [f"# Analyse de {noms(faits[0].societe)[0]}, exercices {exercice - 1} "
+                 f"et {exercice}"]
+    else:
+        titre = [f"# Note comparative des {pluriel}, exercice {exercice}"]
     parties = [
-        f"# Note comparative des {pluriel}, exercice {exercice}",
+        *titre,
         *([f"Comparaison entre sociétés sur l'exercice {exercice} uniquement, sans "
            f"comparaison avec {exercice - 1}."] if seul else []),
         "## Ratios",
-        tableau(faits, exercice),
+        tableau_unique(faits, exercice) if unique else tableau(faits, exercice),
         "## Commentaire",
         remplacer(brouillon.strip(), faits),
     ]
@@ -108,7 +131,7 @@ def assembler(brouillon: str, faits: list[Fait], exercice: int,
     utiles = [texte for societe, texte in precautions if societe is None or societe in presentes]
     if utiles:
         parties += ["## Précautions de lecture", "\n".join(f"- {t}" for t in utiles)]
-    parties += ["## Sources des ratios", sources(faits, exercice)]
+    parties += ["## Sources des ratios", sources(faits, exercice, tous=unique)]
     if manquants:
         parties += ["## Données manquantes", "\n".join(f"- {m}" for m in manquants)]
     parties.append(AVERTISSEMENT)

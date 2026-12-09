@@ -198,7 +198,8 @@ def _page_de_titre(titre: str, societes: list[str]) -> list:
     return [
         Spacer(1, 6 * cm),
         Paragraph(_texte(titre), TITRE),
-        Paragraph(_texte("Sociétés : " + ", ".join(societes)), SOUS_TITRE),
+        Paragraph(_texte(("Société : " if len(societes) == 1 else "Sociétés : ")
+                         + ", ".join(societes)), SOUS_TITRE),
         Paragraph(f"Document généré le {date.today():%d/%m/%Y}", SOUS_TITRE),
         Spacer(1, 7 * cm),
         Paragraph("Établi à partir des rapports financiers publics des sociétés. "
@@ -248,7 +249,9 @@ def exporter(markdown: str, adresses: list[tuple[str, int, str]] | None = None,
     cellules = [[c.strip() for c in l.strip().strip("|").split("|")]
                 for l in _partie(parties, "Ratios")
                 if l.startswith("|") and not re.fullmatch(r"[|\-: ]+", l.strip())]
-    societes = cellules[0][1:] if cellules else []
+    # une société sur deux exercices : les colonnes du tableau sont des années, pas des sociétés
+    seule = re.fullmatch(r"Analyse de (.+), exercices (\d{4}) et (\d{4})", titre)
+    societes = [seule[1]] if seule else (cellules[0][1:] if cellules else [])
     exercice = re.search(r"\d{4}", titre)
 
     risques = _partie(parties, "Évolution")
@@ -256,16 +259,19 @@ def exporter(markdown: str, adresses: list[tuple[str, int, str]] | None = None,
     elements += [
         Paragraph("1. Objet et méthode", CHAPITRE),
         Paragraph(_texte(
-            f"Cette note compare {len(societes)} sociétés sur l'exercice "
-            f"{exercice[0] if exercice else ''}, à partir de leurs rapports financiers publics "
-            "en comptes consolidés."), CORPS),
+            (f"Cette analyse porte sur {seule[1]}, entre les exercices {seule[2]} et "
+             f"{seule[3]}, à partir de ses rapports financiers publics en comptes consolidés."
+             if seule else
+             f"Cette note compare {len(societes)} sociétés sur l'exercice "
+             f"{exercice[0] if exercice else ''}, à partir de leurs rapports financiers publics "
+             "en comptes consolidés.")), CORPS),
         Paragraph("Les montants sont extraits des états financiers par un programme, contrôlés "
                   "par des règles comptables, puis les ratios sont calculés par du code. Le "
                   "modèle de langage commente les résultats ; il ne produit aucun "
                   "chiffre. Un vérificateur contrôle ses textes avant leur insertion.", CORPS),
     ]
 
-    elements += [Paragraph("2. Ratios comparés", CHAPITRE),
+    elements += [Paragraph("2. Ratios de la société" if seule else "2. Ratios comparés", CHAPITRE),
                  Paragraph("2.1 Tableau de synthèse", SECTION)]
     if cellules:
         premiere = 6.8 * cm

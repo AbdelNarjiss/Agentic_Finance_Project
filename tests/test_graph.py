@@ -149,3 +149,62 @@ def test_comparaison_limitee_aux_societes_choisies():
     etat = graphe.invoke({"exercice": 2025, "societes": ["CIH Bank"]})
     assert {l.societe for l in etat["lignes"]} == {"CIH Bank"}
     assert etat["note"] and "CDM" not in etat["note"]
+
+
+UNIQUE = ("La CIH affiche un ROE de {roe_cih_2025} en 2025 et de {roe_cih_2024} en 2024.")
+
+
+def deux_rapports():
+    """Les valeurs 2024 viennent du rapport 2024, comme dans les vrais fichiers."""
+    return [l.model_copy(update={"document_source": f"CIH/{l.exercice}.pdf"}) for l in donnees()]
+
+
+def lancer_unique(reponses):
+    appels = []
+
+    def faux(consigne, essai):
+        appels.append(consigne)
+        return reponses[len(appels) - 1]
+
+    etat = construire_graphe(faux, deux_rapports).invoke(
+        {"exercice": 2025, "societes": ["CIH Bank"], "unique": True})
+    return etat, appels
+
+
+def test_une_societe_deux_exercices():
+    etat, appels = lancer_unique([UNIQUE])
+    assert len(appels) == 1
+    assert "CLASSEMENTS" not in appels[0] and "EVOLUTIONS de 2024 à 2025" in appels[0]
+    note = etat["note"]
+    assert note.startswith("# Analyse de CIH, exercices 2024 et 2025")
+    assert "| Ratio | 2024 | 2025 | Variation |" in note
+    assert "comparative" not in note.split("## Ratios")[0]
+    assert note.rstrip().endswith("Analyse informative, pas un conseil en investissement.")
+
+
+def test_une_societe_rejette_comparaison_et_valeur_unique():
+    etat, appels = lancer_unique(
+        ["La CIH a un ROE de {roe_cih_2025}, meilleur que le secteur.", UNIQUE])
+    assert len(appels) == 2 and etat["note"]
+    assert "meilleur" in appels[1]  # l'erreur est renvoyée au rédacteur
+
+
+def test_une_societe_exige_les_deux_exercices():
+    etat, appels = lancer_unique(["La CIH affiche un ROE de {roe_cih_2025}.", UNIQUE])
+    assert len(appels) == 2
+    assert "aucune valeur 2024 citée" in appels[1]
+
+
+def test_pdf_d_une_societe_sans_phrase_de_comparaison():
+    import io
+
+    import pdfplumber
+
+    from app.export_pdf import exporter
+
+    etat, _ = lancer_unique([UNIQUE])
+    with pdfplumber.open(io.BytesIO(exporter(etat["note"]))) as pdf:
+        texte = "\n".join(page.extract_text() or "" for page in pdf.pages)
+    assert "Cette analyse porte sur CIH, entre les exercices 2024 et 2025" in texte
+    assert "compare" not in texte.split("Ratios de la société")[0]
+    assert "Sociétés :" not in texte

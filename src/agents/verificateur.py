@@ -15,12 +15,17 @@ CONSEIL = re.compile(r"\b(achet\w+|achat|vendre|vendez|recommand\w+|conseill\w+|
 EVOLUTION = re.compile(r"\b(hausse|baisse|progress\w*|recul\w*|repli|evolu\w*|amelior\w*|augment\w*|diminu\w*)\b")
 
 
+# une seule société : ni comparaison avec d'autres, ni classement
+COMPARAISON = re.compile(r"\b(meilleur\w*|pire\w*|classement|devant|derriere|secteur\w*|"
+                         r"concurren\w*|moyenne|pairs|autres (?:banques?|societes?))\b")
+
+
 def _contient(phrase: str, mots: tuple[str, ...]) -> bool:
     return any(re.search(rf"(?<!\w){re.escape(simplifier(m))}(?!\w)", phrase) for m in mots)
 
 
 def verifier_note(brouillon: str, faits: list[Fait], exercice: int,
-                  seul: bool = False) -> list[str]:
+                  seul: bool = False, unique: bool = False) -> list[str]:
     """Liste des erreurs ; vide si le brouillon est acceptable."""
     if not brouillon.strip():
         return ["texte vide"]
@@ -51,6 +56,11 @@ def verifier_note(brouillon: str, faits: list[Fait], exercice: int,
         erreurs.append(f"évolution évoquée alors que seul {exercice} est comparé : "
                        f"« {evolution.group(0)} »")
 
+    comparaison = COMPARAISON.search(simplifier(reste)) if unique else None
+    if comparaison:
+        erreurs.append(f"comparaison avec d'autres sociétés ou classement : "
+                       f"« {comparaison.group(0)} »")
+
     for phrase in re.split(r"(?<=[.!?])\s+|\n+", brouillon):
         texte = simplifier(BALISE.sub(" ", phrase))
         for cle in BALISE.findall(phrase):
@@ -68,4 +78,8 @@ def verifier_note(brouillon: str, faits: list[Fait], exercice: int,
               if c in par_cle and par_cle[c].exercice == exercice}
     for societe in sorted({f.societe for f in faits if f.exercice == exercice} - citees):
         erreurs.append(f"{noms(societe)[0]} : aucune valeur {exercice} citée")
+    if unique and not any(c in par_cle and par_cle[c].exercice == exercice - 1
+                          for c in utilisees):
+        erreurs.append(f"aucune valeur {exercice - 1} citée alors que l'analyse porte sur "
+                       "l'évolution")
     return erreurs

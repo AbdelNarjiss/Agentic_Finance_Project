@@ -11,6 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.chdir(Path(__file__).resolve().parents[1])  # les chemins du projet sont relatifs
 
+import re
+
 import streamlit as st
 
 import pandas as pd
@@ -24,6 +26,9 @@ from src.agents.faits import RATIOS, formater, noms
 from src.agents.liens import adresses_par_document, lier_note
 from src.secteurs import SECTEURS
 
+MODES = {"evolution": "Plusieurs sociétés, avec l'évolution depuis l'année précédente",
+         "seul": "Plusieurs sociétés, sur 2025 uniquement",
+         "unique": "Une société, entre ses deux exercices"}
 EXERCICE = 2025  # seul exercice dont les deux rapports (N et N-1) sont collectés
 ETAPES = {
     "collecter": "Collecte des rapports",
@@ -71,29 +76,38 @@ def ecran_menu() -> None:
     st.subheader("1. Secteur")
     secteur = st.radio("Secteur", list(SECTEURS), horizontal=True, label_visibility="collapsed",
                        format_func=lambda s: SECTEURS[s].libelle)
-    st.subheader("2. Sociétés")
+    st.subheader("2. Type d'analyse")
+    mode = st.radio(
+        "Type d'analyse", list(MODES), label_visibility="collapsed", format_func=MODES.get)
+    st.caption({"evolution": "Avec croissance, variations des ratios et évolution du discours.",
+                "seul": "Sans croissance ni analyse de l'évolution des risques.",
+                "unique": f"Évolution d'une société entre {EXERCICE - 1} et {EXERCICE}, "
+                          "sans comparaison avec d'autres sociétés."}[mode])
+    st.subheader("3. " + ("Société" if mode == "unique" else "Sociétés"))
     profil = SECTEURS[secteur]
-    colonnes = st.columns(len(profil.societes))
-    choix = []
-    for colonne, (dossier, societe) in zip(colonnes, profil.societes.items()):
-        with colonne.container(border=True):
-            if st.checkbox(societe, value=True, key=f"societe_{societe}"):
-                choix.append(societe)
-            st.caption(f"{rapports_disponibles(secteur, dossier)} rapport(s) sur 2 présents")
-    st.subheader("3. Exercice")
+    if mode == "unique":
+        societe = st.radio("Société", list(profil.societes.values()), horizontal=True,
+                           label_visibility="collapsed")
+        choix = [societe]
+        dossier = next(d for d, s in profil.societes.items() if s == societe)
+        st.caption(f"{rapports_disponibles(secteur, dossier)} rapport(s) sur 2 présents")
+    else:
+        colonnes = st.columns(len(profil.societes))
+        choix = []
+        for colonne, (dossier, societe) in zip(colonnes, profil.societes.items()):
+            with colonne.container(border=True):
+                if st.checkbox(societe, value=True, key=f"societe_{societe}"):
+                    choix.append(societe)
+                st.caption(f"{rapports_disponibles(secteur, dossier)} rapport(s) sur 2 présents")
+    st.subheader("4. Exercice")
     st.selectbox("Exercice analysé", [EXERCICE], label_visibility="collapsed")
-    st.subheader("4. Comparaison")
-    seul = st.radio(
-        "Comparaison", [False, True], label_visibility="collapsed",
-        format_func=lambda s: f"Entre sociétés, sur {EXERCICE} uniquement" if s
-        else f"Entre sociétés, avec l'évolution depuis {EXERCICE - 1}")
-    st.caption("Sans croissance ni analyse de l'évolution des risques." if seul
-               else "Avec croissance, variations des ratios et évolution du discours.")
     st.caption("Les rapports manquants sont téléchargés depuis l'AMMC au lancement.")
-    if len(choix) < 2:
+    if mode != "unique" and len(choix) < 2:
         st.warning("Une comparaison demande au moins deux sociétés.")
-    if st.button("Lancer l'analyse", type="primary", disabled=len(choix) < 2):
-        aller("traitement", secteur=secteur, societes=choix, seul=seul)
+    pret = len(choix) >= (1 if mode == "unique" else 2)
+    if st.button("Lancer l'analyse", type="primary", disabled=not pret):
+        aller("traitement", secteur=secteur, societes=choix, seul=mode == "seul",
+              unique=mode == "unique")
     st.caption("Analyse informative, pas un conseil en investissement.")
 
 
@@ -134,7 +148,7 @@ def ecran_traitement() -> None:
 
         graphe = construire_graphe(**preparation(secteur))
         entree = {"exercice": EXERCICE, "societes": st.session_state["societes"],
-                  "seul": st.session_state["seul"]}
+                  "seul": st.session_state["seul"], "unique": st.session_state["unique"]}
         rang = list(ETAPES)
         avancement = 0
         for evenement in graphe.stream(entree, stream_mode="tasks"):
@@ -166,7 +180,7 @@ def ecran_traitement() -> None:
             aller("menu")
         return
     complete = len(st.session_state["societes"]) == len(SECTEURS[secteur].societes)
-    if complete and not st.session_state["seul"]:
+    if complete and not st.session_state["seul"] and not st.session_state["unique"]:
         # la note de référence du dépôt n'est réécrite que pour la comparaison complète
         Path(f"data/processed/note_{secteur}_{EXERCICE}.md").write_text(
             lier_note(etat["note"], liens_ammc(secteur)), encoding="utf-8")
@@ -180,11 +194,14 @@ def onglet_note() -> None:
     adresses = [(s.societe, s.exercice, s.url) for s in lire_sources(SECTEURS[secteur].sources)
                 if s.societe in st.session_state["societes"] and s.exercice in annees]
     avec_liens = lier_note(note, liens)
+    nom = (f"note_{secteur}_{EXERCICE}"
+           + ("_" + re.sub(r"[^a-z0-9]+", "_", st.session_state["societes"][0].lower())
+              if st.session_state["unique"] else ""))
     with st.container(horizontal=True):
         st.download_button("Télécharger le rapport PDF", exporter(note, adresses, liens),
-                           f"note_{secteur}_{EXERCICE}.pdf", "application/pdf", type="primary")
+                           f"{nom}.pdf", "application/pdf", type="primary")
         st.download_button("Télécharger le Markdown", avec_liens,
-                           f"note_{secteur}_{EXERCICE}.md", "text/markdown")
+                           f"{nom}.md", "text/markdown")
     st.markdown(avec_liens)
 
 
@@ -260,14 +277,18 @@ def onglet_sources() -> None:
 
 def ecran_resultat() -> None:
     st.title("Résultats")
-    st.write(f"Exercice **{EXERCICE}** : " + ", ".join(st.session_state["societes"])
-             + (" (sans comparaison avec l'année précédente)"
-                if st.session_state["seul"] else ""))
+    if st.session_state["unique"]:
+        st.write(f"**{st.session_state['societes'][0]}** : exercices {EXERCICE - 1} et {EXERCICE}")
+    else:
+        st.write(f"Exercice **{EXERCICE}** : " + ", ".join(st.session_state["societes"])
+                 + (" (sans comparaison avec l'année précédente)"
+                    if st.session_state["seul"] else ""))
     if st.button("← Nouvelle analyse"):
         aller("menu")
     for alerte in st.session_state.get("alertes", []):
         st.warning(alerte)
-    note, graphiques, sources = st.tabs(["Note comparative", "Graphiques", "Ratios et sources"])
+    note, graphiques, sources = st.tabs(["Analyse de la société" if st.session_state["unique"] else "Note comparative",
+                                   "Graphiques", "Ratios et sources"])
     with note:
         onglet_note()
     with graphiques:
