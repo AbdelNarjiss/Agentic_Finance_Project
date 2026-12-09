@@ -2,3 +2,9 @@ pydantic
 pdfplumber
 pypdfium2
 pytest<8.4
+google-genai
+langgraph
+chromadb
+sentence-transformers
+streamlit
+reportlab

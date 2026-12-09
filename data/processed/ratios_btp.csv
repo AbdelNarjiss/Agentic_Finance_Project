@@ -1,0 +1,37 @@
+societe,secteur,exercice,ratio,valeur,sources
+Ciments du Maroc,btp,2024,croissance_ca,0.012326820677691279,chiffre_affaires 2024 : cimar/Cimar_RFA_2024.pdf p.79 | chiffre_affaires 2023 : cimar/Cimar_RFA_2024.pdf p.79
+Ciments du Maroc,btp,2024,marge_ebitda,0.42235876027882396,ebitda 2024 : cimar/Cimar_RFA_2024.pdf p.79 | chiffre_affaires 2024 : cimar/Cimar_RFA_2024.pdf p.79
+Ciments du Maroc,btp,2024,marge_nette,0.21314025295863484,resultat_net 2024 : cimar/Cimar_RFA_2024.pdf p.79 | chiffre_affaires 2024 : cimar/Cimar_RFA_2024.pdf p.79
+Ciments du Maroc,btp,2024,roe,0.277215692425472,resultat_net 2024 : cimar/Cimar_RFA_2024.pdf p.79 | capitaux_propres 2024 : cimar/Cimar_RFA_2024.pdf p.79
+Ciments du Maroc,btp,2024,gearing,0.027550962015430554,dettes_financieres 2024 : cimar/Cimar_RFA_2024.pdf p.79 | tresorerie 2024 : cimar/Cimar_RFA_2024.pdf p.78 | capitaux_propres 2024 : cimar/Cimar_RFA_2024.pdf p.79
+Ciments du Maroc,btp,2024,bfr_jours_ca,59.64740308309436,creances_clients 2024 : cimar/Cimar_RFA_2024.pdf p.78 | stocks 2024 : cimar/Cimar_RFA_2024.pdf p.78 | dettes_fournisseurs 2024 : cimar/Cimar_RFA_2024.pdf p.79 | chiffre_affaires 2024 : cimar/Cimar_RFA_2024.pdf p.79
+Ciments du Maroc,btp,2025,croissance_ca,0.2444419519865991,chiffre_affaires 2025 : cimar/Cimar_RFA_2025.pdf p.60 | chiffre_affaires 2024 : cimar/Cimar_RFA_2025.pdf p.60
+Ciments du Maroc,btp,2025,marge_ebitda,0.4299054668877642,ebitda 2025 : cimar/Cimar_RFA_2025.pdf p.60 | chiffre_affaires 2025 : cimar/Cimar_RFA_2025.pdf p.60
+Ciments du Maroc,btp,2025,marge_nette,0.2567765461743803,resultat_net 2025 : cimar/Cimar_RFA_2025.pdf p.60 | chiffre_affaires 2025 : cimar/Cimar_RFA_2025.pdf p.60
+Ciments du Maroc,btp,2025,roe,0.3442381028161875,resultat_net 2025 : cimar/Cimar_RFA_2025.pdf p.60 | capitaux_propres 2025 : cimar/Cimar_RFA_2025.pdf p.60
+Ciments du Maroc,btp,2025,gearing,0.5399885753242721,dettes_financieres 2025 : cimar/Cimar_RFA_2025.pdf p.60 | tresorerie 2025 : cimar/Cimar_RFA_2025.pdf p.60 | capitaux_propres 2025 : cimar/Cimar_RFA_2025.pdf p.60
+Ciments du Maroc,btp,2025,bfr_jours_ca,49.56139394756531,creances_clients 2025 : cimar/Cimar_RFA_2025.pdf p.60 | stocks 2025 : cimar/Cimar_RFA_2025.pdf p.60 | dettes_fournisseurs 2025 : cimar/Cimar_RFA_2025.pdf p.60 | chiffre_affaires 2025 : cimar/Cimar_RFA_2025.pdf p.60
+LafargeHolcim Maroc,btp,2024,croissance_ca,-0.006963328515599266,chiffre_affaires 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66 | chiffre_affaires 2023 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66
+LafargeHolcim Maroc,btp,2024,marge_ebitda,0.4909914826021069,ebitda 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66 | chiffre_affaires 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66
+LafargeHolcim Maroc,btp,2024,marge_nette,0.22387789922988047,resultat_net 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66 | chiffre_affaires 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66
+LafargeHolcim Maroc,btp,2024,roe,0.15650825113460012,resultat_net 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66 | capitaux_propres 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.65
+LafargeHolcim Maroc,btp,2024,gearing,0.37427415038829853,dettes_financieres 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.65 | tresorerie 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.65 | capitaux_propres 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.65
+LafargeHolcim Maroc,btp,2024,bfr_jours_ca,33.352710991928966,creances_clients 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.65 | stocks 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.65 | dettes_fournisseurs 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.65 | chiffre_affaires 2024 : lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf p.66
+LafargeHolcim Maroc,btp,2025,croissance_ca,0.09582250438328757,chiffre_affaires 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74 | chiffre_affaires 2024 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74
+LafargeHolcim Maroc,btp,2025,marge_ebitda,0.5038734906289044,ebitda 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74 | chiffre_affaires 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74
+LafargeHolcim Maroc,btp,2025,marge_nette,0.24236920275887383,resultat_net 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74 | chiffre_affaires 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74
+LafargeHolcim Maroc,btp,2025,roe,0.17816878311400533,resultat_net 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74 | capitaux_propres 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.73
+LafargeHolcim Maroc,btp,2025,gearing,0.2936587031957671,dettes_financieres 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.73 | tresorerie 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.73 | capitaux_propres 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.73
+LafargeHolcim Maroc,btp,2025,bfr_jours_ca,35.98529361572605,creances_clients 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.73 | stocks 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.73 | dettes_fournisseurs 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.73 | chiffre_affaires 2025 : lafargeholcim/LafargeHolcim_RFA_2025.pdf p.74
+TGCC,btp,2024,croissance_ca,0.10644992340453793,chiffre_affaires 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | chiffre_affaires 2023 : tgcc/TGCC_RFA_2024.pdf p.77
+TGCC,btp,2024,marge_ebitda,0.1570122555210923,ebitda 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | chiffre_affaires 2024 : tgcc/TGCC_RFA_2024.pdf p.77
+TGCC,btp,2024,marge_nette,0.06940811162985148,resultat_net 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | chiffre_affaires 2024 : tgcc/TGCC_RFA_2024.pdf p.77
+TGCC,btp,2024,roe,0.2983114499601709,resultat_net 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | capitaux_propres 2024 : tgcc/TGCC_RFA_2024.pdf p.77
+TGCC,btp,2024,gearing,0.44978478709537256,dettes_financieres 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | tresorerie 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | capitaux_propres 2024 : tgcc/TGCC_RFA_2024.pdf p.77
+TGCC,btp,2024,bfr_jours_ca,101.32820359990055,creances_clients 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | stocks 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | dettes_fournisseurs 2024 : tgcc/TGCC_RFA_2024.pdf p.77 | chiffre_affaires 2024 : tgcc/TGCC_RFA_2024.pdf p.77
+TGCC,btp,2025,croissance_ca,0.5705501024704939,chiffre_affaires 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | chiffre_affaires 2024 : tgcc/TGCC_RFA_2025.pdf p.96
+TGCC,btp,2025,marge_ebitda,0.22117822634259052,ebitda 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | chiffre_affaires 2025 : tgcc/TGCC_RFA_2025.pdf p.96
+TGCC,btp,2025,marge_nette,0.09732182578968666,resultat_net 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | chiffre_affaires 2025 : tgcc/TGCC_RFA_2025.pdf p.96
+TGCC,btp,2025,roe,0.23776478800476117,resultat_net 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | capitaux_propres 2025 : tgcc/TGCC_RFA_2025.pdf p.96
+TGCC,btp,2025,gearing,0.16072090032272854,dettes_financieres 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | tresorerie 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | capitaux_propres 2025 : tgcc/TGCC_RFA_2025.pdf p.96
+TGCC,btp,2025,bfr_jours_ca,88.8662336055722,creances_clients 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | stocks 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | dettes_fournisseurs 2025 : tgcc/TGCC_RFA_2025.pdf p.96 | chiffre_affaires 2025 : tgcc/TGCC_RFA_2025.pdf p.96

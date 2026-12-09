@@ -40,17 +40,19 @@ class LigneRatio:
     manquants: tuple[str, ...] = ()
 
 
-def calculer_tableau(lignes: list[LigneFinanciere]) -> list[LigneRatio]:
+def calculer_tableau(lignes: list[LigneFinanciere],
+                     definitions: dict = DEFINITIONS) -> list[LigneRatio]:
     """Ratios de chaque exercice pour lequel on a le rapport."""
     rapports: dict[tuple[str, int], dict[tuple[str, int], LigneFinanciere]] = {}
     for ligne in lignes:
-        annee = int(Path(ligne.document_source).stem)
+        # le nom du fichier finit par l'année : 2025.pdf, TGCC_RFA_2025.pdf
+        annee = int(Path(ligne.document_source).stem[-4:])
         rapport = rapports.setdefault((ligne.societe, annee), {})
         rapport[(ligne.poste, ligne.exercice - annee)] = ligne
 
     tableau = []
     for (societe, annee), chiffres in sorted(rapports.items()):
-        for nom, (fonction, entrees) in DEFINITIONS.items():
+        for nom, (fonction, entrees) in definitions.items():
             sources = tuple(chiffres[e] for e in entrees if e in chiffres)
             manquants = tuple(
                 f"{poste} {annee + decalage}"
