@@ -90,9 +90,9 @@ def collecter(sources: list[Source], racine: Path = Path("."),
     return nouveaux, alertes
 
 
-def lancer() -> list[str]:
+def lancer(liste: Path = SOURCES) -> list[str]:
     """Collecte les rapports de la liste et retourne les alertes."""
-    sources = lire_sources()
+    sources = lire_sources(liste)
     nouveaux, alertes = collecter(sources)
     print(f"Collecte : {len(sources)} rapports listés, {len(nouveaux)} téléchargés")
     return alertes

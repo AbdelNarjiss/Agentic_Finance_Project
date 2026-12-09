@@ -1,7 +1,7 @@
 """Index vectoriel local : Chroma et embeddings multilingual-e5-small.
 
 Usage : python -m src.agents.index
-Lit data/raw/banque/<BANQUE>/<annee>.pdf. Un PDF déjà indexé n'est pas retraité.
+Lit data/raw/<secteur>/<societe>/*<annee>.pdf. Un PDF déjà indexé n'est pas retraité.
 Toute recherche est filtrée par société et exercice avant la comparaison de sens.
 """
 
@@ -76,13 +76,15 @@ def chercher(question: str, societe: str, exercice: int, collection,
     ]
 
 
-def main(racine: Path = Path("data/raw/banque")) -> None:
-    from src.banque.extracteur import SOCIETES
+def main(racine: Path = Path("data/raw/banque"),
+         societes: dict[str, str] | None = None) -> None:
+    if societes is None:
+        from src.banque.extracteur import SOCIETES as societes
 
     sys.stdout.reconfigure(encoding="utf-8")
     collection = ouvrir()
     for chemin in sorted(racine.glob("*/*.pdf")):
-        societe = SOCIETES.get(chemin.parent.name, chemin.parent.name)
+        societe = societes.get(chemin.parent.name, chemin.parent.name)
         ajoutes = indexer(chemin, societe, collection)
         print(f"{chemin.parent.name}/{chemin.name} : {ajoutes} passages ajoutés")
     print(f"{collection.count()} passages dans l'index")

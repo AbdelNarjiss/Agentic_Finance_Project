@@ -12,12 +12,15 @@ BALISE = re.compile(r"\{([^{}]*)\}")
 QUANTITES = re.compile(r"%|\b(pour ?cent|millions?|milliards?|doubl\w*|tripl\w*)\b")
 CONSEIL = re.compile(r"\b(achet\w+|achat|vendre|vendez|recommand\w+|conseill\w+|investir|investissez)\b")
 
+EVOLUTION = re.compile(r"\b(hausse|baisse|progress\w*|recul\w*|repli|evolu\w*|amelior\w*|augment\w*|diminu\w*)\b")
+
 
 def _contient(phrase: str, mots: tuple[str, ...]) -> bool:
     return any(re.search(rf"(?<!\w){re.escape(simplifier(m))}(?!\w)", phrase) for m in mots)
 
 
-def verifier_note(brouillon: str, faits: list[Fait], exercice: int) -> list[str]:
+def verifier_note(brouillon: str, faits: list[Fait], exercice: int,
+                  seul: bool = False) -> list[str]:
     """Liste des erreurs ; vide si le brouillon est acceptable."""
     if not brouillon.strip():
         return ["texte vide"]
@@ -42,6 +45,11 @@ def verifier_note(brouillon: str, faits: list[Fait], exercice: int) -> list[str]
     conseil = CONSEIL.search(simplifier(reste))
     if conseil:
         erreurs.append(f"formulation de conseil : « {conseil.group(0)} »")
+
+    evolution = EVOLUTION.search(simplifier(reste)) if seul else None
+    if evolution:
+        erreurs.append(f"évolution évoquée alors que seul {exercice} est comparé : "
+                       f"« {evolution.group(0)} »")
 
     for phrase in re.split(r"(?<=[.!?])\s+|\n+", brouillon):
         texte = simplifier(BALISE.sub(" ", phrase))

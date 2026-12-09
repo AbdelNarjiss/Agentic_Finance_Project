@@ -8,7 +8,7 @@
 L'échec de l'analyse de texte n'annule pas la note : après 3 essais, seuls les
 constats vérifiés sont gardés et une alerte détaille les autres.
 
-Usage : python -m src.graph --exercice 2025
+Usage : python -m src.graph --exercice 2025 [--secteur btp] [--seul]
 Les nœuds appellent des fonctions testées ; aucune logique métier ici.
 """
 
@@ -20,16 +20,16 @@ from typing import Callable, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from src.agents import analyste, collecteur, index, llm, stabilite
+from src.agents.liens import adresses_par_document, lier_note
 from src.agents.faits import Fait, construire_faits
 from src.agents.note import assembler
 from src.agents.passages import Passage
 from src.agents.redacteur import construire_consigne
 from src.agents.verificateur import verifier_note
 from src.agents.verificateur_texte import Constat, verifier_analyse
-from src.banque import extracteur, tableau_ratios
-from src.banque.coherence import verifier_tout
-from src.banque.tableau_ratios import calculer_tableau, citer, lire_donnees
+from src.banque.tableau_ratios import citer, lire_donnees
 from src.schemas import LigneFinanciere
+from src.secteurs import SECTEURS
 
 ESSAIS_MAX = 3
 
@@ -37,6 +37,7 @@ ESSAIS_MAX = 3
 class Etat(TypedDict, total=False):
     exercice: int
     societes: list[str]  # comparaison limitée à celles-ci ; toutes si absent
+    seul: bool  # exercice N uniquement : ni N-1, ni analyse de l'évolution du texte
     lignes: list[LigneFinanciere]
     faits: list[Fait]
     manquants: list[str]
@@ -57,18 +58,21 @@ class Etat(TypedDict, total=False):
 
 def construire_graphe(
     generer: Callable[[str, int], str] = llm.generer,
-    lire: Callable[[], list[LigneFinanciere]] = lire_donnees,
+    lire: Callable[[], list[LigneFinanciere]] | None = None,
     chercher: analyste.Recherche | None = None,
     lire_rapports: analyste.Lecture | None = None,
     themes_repris: Callable[[str, int], dict] | None = None,
     collecter: Callable[[], list[str]] | None = None,
     parser: Callable[[], list[str]] | None = None,
     indexer: Callable[[], None] | None = None,
+    secteur: str = "banque",
 ):
     """Graphe compilé ; les fonctions sont remplaçables pour les tests.
 
     Sans `chercher`, la note est produite sans analyse de texte.
     """
+    profil = SECTEURS[secteur]
+    lire = lire or (lambda: lire_donnees(profil.donnees))
 
     # préparation : sans fonction fournie, l'étape ne fait rien
     def etape_collecter(etat: Etat) -> Etat:
@@ -79,7 +83,7 @@ def construire_graphe(
 
     def etape_indexer(etat: Etat) -> Etat:
         try:
-            if indexer:
+            if indexer and not etat.get("seul"):
                 indexer()
         except Exception as erreur:  # la note chiffrée reste possible
             return {"alertes": etat["alertes"] + [f"indexation : {erreur}"]}
@@ -93,22 +97,26 @@ def construire_graphe(
                 "essais_analyse": 0}
 
     def controler(etat: Etat) -> Etat:
-        ecarts = verifier_tout(etat["lignes"])
+        ecarts = profil.controler(etat["lignes"])
         if ecarts:
             return {"erreurs": ecarts}
         ratios = [
             {"societe": r.societe, "exercice": r.exercice, "ratio": r.ratio,
              "valeur": r.valeur, "sources": citer(r)}
-            for r in calculer_tableau(etat["lignes"])
+            for r in profil.calculer(etat["lignes"])
         ]
         faits, manquants = construire_faits(ratios, etat["exercice"])
+        if etat.get("seul"):  # ni valeurs N-1, ni croissance (définie par rapport à N-1)
+            faits = [f for f in faits if f.exercice == etat["exercice"]
+                     and not f.ratio.startswith("croissance_")]
         if not any(f.exercice == etat["exercice"] for f in faits):
             return {"erreurs": [f"aucune donnée pour l'exercice {etat['exercice']}"]}
         return {"faits": faits, "manquants": manquants}
 
     def rediger(etat: Etat) -> Etat:
         consigne = construire_consigne(
-            etat["faits"], etat["exercice"], etat["erreurs"], etat["brouillon"])
+            etat["faits"], etat["exercice"], etat["erreurs"], etat["brouillon"],
+            profil.pluriel, profil.singulier, etat.get("seul", False))
         essai = etat["essais"] + 1
         try:
             return {"brouillon": generer(consigne, essai), "essais": essai}
@@ -116,7 +124,8 @@ def construire_graphe(
             return {"panne": True, "essais": essai, "erreurs": [f"LLM : {erreur}"]}
 
     def verifier(etat: Etat) -> Etat:
-        return {"erreurs": verifier_note(etat["brouillon"], etat["faits"], etat["exercice"])}
+        return {"erreurs": verifier_note(etat["brouillon"], etat["faits"], etat["exercice"],
+                                        etat.get("seul", False))}
 
     def a_analyser(etat: Etat) -> list[str]:
         societes = {f.societe for f in etat["faits"] if f.exercice == etat["exercice"]}
@@ -160,7 +169,7 @@ def construire_graphe(
     def finaliser(etat: Etat) -> Etat:
         alertes = list(etat["alertes"])
         analyses, repris = None, {}
-        if chercher:
+        if chercher and not etat.get("seul"):
             analyses = dict(etat["analyses"])
             for societe in a_analyser(etat):
                 if societe in etat["partiels"]:
@@ -179,7 +188,8 @@ def construire_graphe(
                         alertes.append(f"comparaison de texte de {societe} : {erreur}")
         return {"alertes": alertes, "note": assembler(
             etat["brouillon"], etat["faits"], etat["exercice"], etat["manquants"],
-            analyses, repris)}
+            analyses, repris, profil.pluriel, profil.precautions,
+            etat.get("seul", False))}
 
     def alerter(etat: Etat) -> Etat:
         return {"note": ""}  # les erreurs restent dans l'état
@@ -192,7 +202,7 @@ def construire_graphe(
 
     def apres_verification(etat: Etat) -> str:
         if not etat["erreurs"]:
-            return "analyser" if chercher else "assembler"
+            return "analyser" if chercher and not etat.get("seul") else "assembler"
         return "rediger" if etat["essais"] < ESSAIS_MAX else "alerte"
 
     def apres_analyse(etat: Etat) -> str:
@@ -231,35 +241,36 @@ def construire_graphe(
     return graphe.compile()
 
 
-def parser_banques() -> list[str]:
-    """Extraction des PDF (avec cache) puis tableau des ratios ; retourne les échecs."""
-    echecs = extracteur.main()
-    if not echecs:
-        tableau_ratios.main()
-    return echecs
-
-
-def preparation() -> dict:
+def preparation(secteur: str = "banque") -> dict:
     """Fonctions réelles du graphe complet, des adresses à la note."""
-    return {"chercher": analyste.retrouver, "lire_rapports": analyste.lire_rapports,
-            "themes_repris": stabilite.themes_repris, "collecter": collecteur.lancer,
-            "parser": parser_banques, "indexer": index.main}
+    profil = SECTEURS[secteur]
+    return {"secteur": secteur, "chercher": analyste.retrouver,
+            "lire_rapports": analyste.lire_rapports, "themes_repris": stabilite.themes_repris,
+            "collecter": lambda: collecteur.lancer(profil.sources), "parser": profil.parser,
+            "indexer": lambda: index.main(profil.rapports, profil.societes)}
 
 
 def main() -> None:
-    analyseur = argparse.ArgumentParser(description="Note comparative des banques")
+    analyseur = argparse.ArgumentParser(description="Note comparative par secteur")
     analyseur.add_argument("--exercice", type=int, default=2025)
-    exercice = analyseur.parse_args().exercice
+    analyseur.add_argument("--secteur", choices=list(SECTEURS), default="banque")
+    analyseur.add_argument("--seul", action="store_true", help="exercice N uniquement")
+    options = analyseur.parse_args()
+    exercice = options.exercice
 
     sys.stdout.reconfigure(encoding="utf-8")
-    etat = construire_graphe(**preparation()).invoke({"exercice": exercice})
+    etat = construire_graphe(**preparation(options.secteur)).invoke(
+        {"exercice": exercice, "seul": options.seul})
     if not etat["note"]:
         print(f"ALERTE : aucune note produite (essais : {etat['essais']})")
         for erreur in etat["erreurs"]:
             print(" -", erreur)
         sys.exit(1)
-    sortie = Path(f"data/processed/note_banque_{exercice}.md")
-    sortie.write_text(etat["note"], encoding="utf-8")
+    sortie = Path(f"data/processed/note_{options.secteur}_{exercice}"
+                  f"{'_seul' if options.seul else ''}.md")
+    profil = SECTEURS[options.secteur]
+    liens = adresses_par_document(profil.sources, profil.rapports)
+    sortie.write_text(lier_note(etat["note"], liens), encoding="utf-8")
     print(f"Note écrite dans {sortie} (essais : rédaction {etat['essais']}, "
           f"analyse {etat['essais_analyse']})")
     for alerte in etat["alertes"]:

@@ -19,6 +19,14 @@ RATIOS: dict[str, tuple[str, str, int, tuple[str, ...]]] = {
                                     ("cout du risque",)),
     "roe": ("ROE", "pourcent", 1, ("roe", "rentabilite des capitaux propres")),
     "roa": ("ROA", "pourcent", 2, ("roa", "rentabilite des actifs", "rentabilite de l'actif")),
+    "croissance_ca": ("croissance du chiffre d'affaires", "pourcent", 1,
+                      ("chiffre d'affaires", "croissance du ca")),
+    "marge_ebitda": ("marge d'EBITDA", "pourcent", 1, ("marge d'ebitda", "marge ebitda")),
+    "marge_nette": ("marge nette", "pourcent", 1, ("marge nette",)),
+    "gearing": ("gearing (dette nette sur capitaux propres)", "pourcent", 1,
+                ("gearing", "endettement net")),
+    "bfr_jours_ca": ("BFR en jours de CA", "jours", 0,
+                     ("bfr", "besoin en fonds de roulement")),
 }
 
 # noms sous lesquels une société peut être désignée dans le texte
@@ -26,6 +34,8 @@ ALIAS: dict[str, tuple[str, ...]] = {
     "Banque Centrale Populaire": ("BCP", "Banque Centrale Populaire"),
     "CIH Bank": ("CIH", "CIH Bank"),
     "Crédit du Maroc": ("CDM", "Crédit du Maroc"),
+    "Ciments du Maroc": ("Ciments du Maroc", "Cimar"),
+    "LafargeHolcim Maroc": ("LafargeHolcim", "LafargeHolcim Maroc"),
 }
 
 

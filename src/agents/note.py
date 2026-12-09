@@ -89,10 +89,14 @@ def section_risques(analyses: dict[str, list[Constat]], faits: list[Fait], exerc
 def assembler(brouillon: str, faits: list[Fait], exercice: int,
               manquants: list[str] | None = None,
               analyses: dict[str, list[Constat]] | None = None,
-              repris: dict[str, dict[str, Preuve]] | None = None) -> str:
+              repris: dict[str, dict[str, Preuve]] | None = None,
+              pluriel: str = "banques", precautions: tuple = (),
+              seul: bool = False) -> str:
     """Note complète au format Markdown, terminée par l'avertissement."""
     parties = [
-        f"# Note comparative des banques, exercice {exercice}",
+        f"# Note comparative des {pluriel}, exercice {exercice}",
+        *([f"Comparaison entre sociétés sur l'exercice {exercice} uniquement, sans "
+           f"comparaison avec {exercice - 1}."] if seul else []),
         "## Ratios",
         tableau(faits, exercice),
         "## Commentaire",
@@ -100,6 +104,10 @@ def assembler(brouillon: str, faits: list[Fait], exercice: int,
     ]
     if analyses is not None:
         parties.append(section_risques(analyses, faits, exercice, repris))
+    presentes = {f.societe for f in faits}
+    utiles = [texte for societe, texte in precautions if societe is None or societe in presentes]
+    if utiles:
+        parties += ["## Précautions de lecture", "\n".join(f"- {t}" for t in utiles)]
     parties += ["## Sources des ratios", sources(faits, exercice)]
     if manquants:
         parties += ["## Données manquantes", "\n".join(f"- {m}" for m in manquants)]

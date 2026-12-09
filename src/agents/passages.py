@@ -55,8 +55,8 @@ def decouper(texte: str, taille: int = TAILLE_MAX) -> list[str]:
 
 
 def extraire_passages(chemin: Path, societe: str) -> list[Passage]:
-    """Passages d'un rapport rangé sous <societe>/<annee>.pdf."""
-    exercice = int(chemin.stem)
+    """Passages d'un rapport rangé sous <societe>/, dont le nom finit par l'année."""
+    exercice = int(chemin.stem[-4:])
     document = f"{chemin.parent.name}/{chemin.name}"
     passages = []
     pdf = pdfium.PdfDocument(chemin)
