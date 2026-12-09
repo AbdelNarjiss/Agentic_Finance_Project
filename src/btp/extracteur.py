@@ -1,7 +1,9 @@
 from pathlib import Path
 from typing import Any
 import pdfplumber
+from pdfplumber.utils import extract_text, extract_words
 
+from src.banque.extracteur import dedoublonner, regrouper
 from src.btp.mapping import detecter_unite, nettoyer_nombre, normaliser_poste
 
 
@@ -47,10 +49,18 @@ def extraire_texte_page(
         return reconstruire_lignes(mots)
 
 
-def extraire_tableau(chemin_pdf: str | Path, numero_page: int) -> dict[str, Any]:
+def extraire_tableau(chemin_pdf: str | Path, numero_page: int,
+                     police: str | None = None) -> dict[str, Any]:
     """
     Voie TABLEAUX (pour le dataset Pydantic) : extrait les chiffres d'une page.
-    Gère automatiquement les doubles-pages (Paysage) grâce au crop.
+    Gère automatiquement les doubles-pages (Paysage) : chaque moitié est une zone.
+
+    Lecture ligne par ligne (extract_tables séparait les libellés de leurs montants
+    sur les rapports sans traits verticaux), après retrait des lettres imprimées
+    deux fois au même endroit.
+
+    `police` limite les lignes à une police : certains PDF gardent un calque caché
+    sous le tableau visible. Le texte et l'unité restent ceux de la page entière.
     """
     chemin_pdf = Path(chemin_pdf)
     with pdfplumber.open(chemin_pdf) as pdf:
@@ -58,42 +68,38 @@ def extraire_tableau(chemin_pdf: str | Path, numero_page: int) -> dict[str, Any]
             raise ValueError(f"Page {numero_page} hors limites (1..{len(pdf.pages)}).")
 
         page = pdf.pages[numero_page - 1]
-        texte_page = page.extract_text() or ""
+        caracteres = dedoublonner(page.chars)
+        texte_page = extract_text(caracteres) or ""
         unite = detecter_unite(texte_page)
 
-        # On réutilise ta logique : si double-page, on coupe en 2 zones avant extract_tables()
+        polices = sorted({c["fontname"] for c in caracteres})
+        if police:
+            caracteres = [c for c in caracteres if c["fontname"] == police]
+        mots = extract_words(caracteres)
         if page.width > page.height:
             milieu = page.width / 2
-            zones = [
-                page.crop((0, 0, milieu, page.height)),
-                page.crop((milieu, 0, page.width, page.height)),
-            ]
+            zones = [[m for m in mots if m["x0"] < milieu], [m for m in mots if m["x0"] >= milieu]]
         else:
-            zones = [page]
+            zones = [mots]
 
         lignes_propres = []
-        for zone in zones:
-            for tableau in zone.extract_tables():
-                for row in tableau:
-                    if not row or not any(row):
-                        continue
-
-                    cellules = [str(c).replace("\n", " ").strip() if c else "" for c in row]
-                    libelle = cellules[0]
-                    poste_normalise = normaliser_poste(libelle)
-                    valeurs = [nettoyer_nombre(c) for c in cellules[1:]]
-
-                    lignes_propres.append(
-                        {
-                            "libelle_brut": libelle,
-                            "poste": poste_normalise,
-                            "valeurs": valeurs,
-                        }
-                    )
+        for numero_zone, mots_zone in enumerate(zones):
+            for cellules in regrouper(mots_zone):
+                libelle = cellules[0]
+                lignes_propres.append(
+                    {
+                        "zone": numero_zone,
+                        "libelle_brut": libelle,
+                        "poste": normaliser_poste(libelle),
+                        "valeurs": [nettoyer_nombre(c) for c in cellules[1:]],
+                    }
+                )
 
         return {
             "document_source": chemin_pdf.name,
             "page": numero_page,
             "unite": unite,
+            "texte": texte_page,
+            "polices": polices,
             "lignes": lignes_propres,
         }

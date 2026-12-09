@@ -69,20 +69,29 @@ def verifier_coherence_dataset(lignes: list[LigneFinanciere], tolerance: float =
     """
     ecarts: list[dict[str, Any]] = []
 
-    # Regroupement par (societe, exercice)
-    groupes: dict[tuple[str, int], dict[str, float]] = {}
-    for ligne in lignes:
-        if ligne.secteur != "btp":
-            continue
-        cle = (ligne.societe, ligne.exercice)
-        groupes.setdefault(cle, {})[ligne.poste] = ligne.valeur
+    def noter(resultat: dict[str, Any], societe: str, exercice: int) -> None:
+        if resultat["statut"] == "ERREUR":
+            resultat.update({"societe": societe, "exercice": exercice})
+            ecarts.append(resultat)
 
-    for (societe, exercice), postes in groupes.items():
+    # Un exercice figure dans deux rapports : on regroupe aussi par document.
+    rapports: dict[tuple[str, int, str], dict[str, float]] = {}
+    for ligne in lignes:
+        if ligne.secteur == "btp":
+            cle = (ligne.societe, ligne.exercice, ligne.document_source)
+            rapports.setdefault(cle, {})[ligne.poste] = ligne.valeur
+
+    premiers: dict[tuple[str, int], dict[str, float]] = {}
+    for (societe, exercice, _), postes in sorted(rapports.items()):
         # Règle 1 : Total Actif == Total Passif
         if "total_actif" in postes and "total_passif" in postes:
-            res = verifier_actif_egal_passif(postes["total_actif"], postes["total_passif"], tolerance)
-            if res["statut"] == "ERREUR":
-                res.update({"societe": societe, "exercice": exercice})
-                ecarts.append(res)
+            noter(verifier_actif_egal_passif(postes["total_actif"], postes["total_passif"], tolerance),
+                  societe, exercice)
+        # Règle 6 : le même exercice lu dans deux rapports doit donner la même valeur
+        reference = premiers.setdefault((societe, exercice), postes)
+        if reference is not postes:
+            for poste in sorted(reference.keys() & postes.keys()):
+                noter(verifier_coherence_inter_rapports(reference[poste], postes[poste], poste, tolerance),
+                      societe, exercice)
 
     return ecarts

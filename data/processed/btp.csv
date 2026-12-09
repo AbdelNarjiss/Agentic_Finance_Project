@@ -1,0 +1,157 @@
+societe,secteur,exercice,periode,etat,poste,valeur,unite,document_source,page
+Ciments du Maroc,btp,2024,annuel,bilan,stocks,706564.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2023,annuel,bilan,stocks,617025.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2024,annuel,bilan,creances_clients,789378.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2023,annuel,bilan,creances_clients,815716.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2024,annuel,bilan,tresorerie,93633.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2023,annuel,bilan,tresorerie,112900.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2024,annuel,bilan,total_actif,5069686.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2023,annuel,bilan,total_actif,4934708.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,78
+Ciments du Maroc,btp,2024,annuel,bilan,capitaux_propres,3372659.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,bilan,capitaux_propres,3475822.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,bilan,dettes_financieres,186553.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,bilan,dettes_financieres,187659.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,bilan,dettes_fournisseurs,779100.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,bilan,dettes_fournisseurs,708629.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,bilan,total_passif,5069686.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,bilan,total_passif,4934708.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,chiffre_affaires,4386567.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,compte_de_resultat,chiffre_affaires,4333153.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,ebitda,1852705.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,compte_de_resultat,ebitda,1706577.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,resultat_exploitation,1557451.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,compte_de_resultat,resultat_exploitation,1428162.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,resultat_net,934954.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2023,annuel,compte_de_resultat,resultat_net,994301.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,79
+Ciments du Maroc,btp,2024,annuel,flux_tresorerie,investissements,184181.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,80
+Ciments du Maroc,btp,2023,annuel,flux_tresorerie,investissements,161027.0,milliers_MAD,cimar/Cimar_RFA_2024.pdf,80
+Ciments du Maroc,btp,2025,annuel,bilan,stocks,788837.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,stocks,706564.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,bilan,creances_clients,971779.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,creances_clients,789378.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,bilan,tresorerie,384936.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,tresorerie,93633.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,bilan,total_actif,8892168.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,total_actif,5069686.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,bilan,capitaux_propres,4071888.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,capitaux_propres,3372659.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,bilan,dettes_financieres,2583709.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,dettes_financieres,186553.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,bilan,dettes_fournisseurs,1019391.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,dettes_fournisseurs,779100.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,bilan,total_passif,8892168.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,bilan,total_passif,5069686.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,compte_de_resultat,chiffre_affaires,5458828.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,chiffre_affaires,4386567.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,compte_de_resultat,ebitda,2346780.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,ebitda,1852705.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,compte_de_resultat,resultat_exploitation,2031780.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,resultat_exploitation,1557451.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,compte_de_resultat,resultat_net,1401699.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2024,annuel,compte_de_resultat,resultat_net,934954.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,60
+Ciments du Maroc,btp,2025,annuel,flux_tresorerie,investissements,2727615.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,61
+Ciments du Maroc,btp,2024,annuel,flux_tresorerie,investissements,184181.0,milliers_MAD,cimar/Cimar_RFA_2025.pdf,61
+LafargeHolcim Maroc,btp,2024,annuel,bilan,stocks,583381.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,stocks,644907.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,bilan,creances_clients,1056808.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,creances_clients,1032640.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,bilan,tresorerie,163075.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,tresorerie,153686.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,bilan,total_actif,20038628.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,total_actif,20139795.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,bilan,capitaux_propres,11665123.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,capitaux_propres,11417059.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,bilan,dettes_financieres,4529029.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,dettes_financieres,5144446.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,bilan,dettes_fournisseurs,895022.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,dettes_fournisseurs,879883.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,bilan,total_passif,20038628.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2023,annuel,bilan,total_passif,20139795.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,65
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,chiffre_affaires,8154838.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2023,annuel,compte_de_resultat,chiffre_affaires,8212021.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,ebitda,4003956.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2023,annuel,compte_de_resultat,ebitda,3692603.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,resultat_exploitation,3294385.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2023,annuel,compte_de_resultat,resultat_exploitation,2977519.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,resultat_net,1825688.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2023,annuel,compte_de_resultat,resultat_net,1547820.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2024,annuel,flux_tresorerie,investissements,386937.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2023,annuel,flux_tresorerie,investissements,367658.0,milliers_MAD,lafargeholcim/LafargeHolcim_Maroc_RFA_2024.pdf,66
+LafargeHolcim Maroc,btp,2025,annuel,bilan,stocks,718964.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,stocks,583381.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,bilan,creances_clients,1153500.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,creances_clients,1056808.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,bilan,tresorerie,118100.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,tresorerie,163075.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,bilan,total_actif,19994546.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,total_actif,20038628.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,bilan,capitaux_propres,12156299.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,capitaux_propres,11665123.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,bilan,dettes_financieres,3687903.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,dettes_financieres,4529029.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,bilan,dettes_fournisseurs,991440.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,dettes_fournisseurs,895022.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,bilan,total_passif,19994546.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2024,annuel,bilan,total_passif,20038628.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,73
+LafargeHolcim Maroc,btp,2025,annuel,compte_de_resultat,chiffre_affaires,8936255.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,chiffre_affaires,8154838.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2025,annuel,compte_de_resultat,ebitda,4502742.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,ebitda,4003956.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2025,annuel,compte_de_resultat,resultat_exploitation,3814563.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,resultat_exploitation,3294385.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2025,annuel,compte_de_resultat,resultat_net,2165873.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2024,annuel,compte_de_resultat,resultat_net,1825688.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2025,annuel,flux_tresorerie,investissements,529126.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+LafargeHolcim Maroc,btp,2024,annuel,flux_tresorerie,investissements,386937.0,milliers_MAD,lafargeholcim/LafargeHolcim_RFA_2025.pdf,74
+TGCC,btp,2024,annuel,bilan,stocks,1736655.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,stocks,1295320.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,bilan,creances_clients,3961594.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,creances_clients,3270603.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,bilan,tresorerie,621723.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,tresorerie,199096.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,bilan,total_actif,8653740.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,total_actif,6935765.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,bilan,capitaux_propres,1767552.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,capitaux_propres,1481976.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,bilan,dettes_financieres,1416741.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,dettes_financieres,1212627.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,bilan,dettes_fournisseurs,3589284.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,dettes_fournisseurs,2879712.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,bilan,total_passif,8653740.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,bilan,total_passif,6935765.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,compte_de_resultat,chiffre_affaires,7596821.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,compte_de_resultat,chiffre_affaires,6865942.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,compte_de_resultat,ebitda,1192794.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,compte_de_resultat,ebitda,819213.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,compte_de_resultat,resultat_exploitation,913484.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,compte_de_resultat,resultat_exploitation,581487.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,compte_de_resultat,resultat_net,527281.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2023,annuel,compte_de_resultat,resultat_net,366478.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,77
+TGCC,btp,2024,annuel,flux_tresorerie,investissements,142823.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,79
+TGCC,btp,2023,annuel,flux_tresorerie,investissements,182650.0,milliers_MAD,tgcc/TGCC_RFA_2024.pdf,79
+TGCC,btp,2025,annuel,bilan,stocks,1868837.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,stocks,1736655.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,bilan,creances_clients,5958248.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,creances_clients,3961594.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,bilan,tresorerie,1925788.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,tresorerie,621723.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,bilan,total_actif,15670237.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,total_actif,8653740.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,bilan,capitaux_propres,4883671.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,capitaux_propres,1767552.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,bilan,dettes_financieres,2710696.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,dettes_financieres,1416741.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,bilan,dettes_fournisseurs,4922209.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,dettes_fournisseurs,3589284.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,bilan,total_passif,15670237.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,bilan,total_passif,8653740.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,compte_de_resultat,chiffre_affaires,11931188.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,compte_de_resultat,chiffre_affaires,7596821.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,compte_de_resultat,ebitda,2638919.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,compte_de_resultat,ebitda,1192794.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,compte_de_resultat,resultat_exploitation,2259291.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,compte_de_resultat,resultat_exploitation,913484.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,compte_de_resultat,resultat_net,1161165.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2024,annuel,compte_de_resultat,resultat_net,527281.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,96
+TGCC,btp,2025,annuel,flux_tresorerie,investissements,345908.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,98
+TGCC,btp,2024,annuel,flux_tresorerie,investissements,142823.0,milliers_MAD,tgcc/TGCC_RFA_2025.pdf,98
