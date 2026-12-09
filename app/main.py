@@ -19,6 +19,8 @@ import pandas as pd
 
 from app.donnees import (PageIllisible, charger_dataset, image_page_surlignee, lire_ratios,
                          sources_de, tableau_comparatif, valeur_de)
+from app.fiche import (RANG_MIN, chiffres_cles, lire_dataset, nombre, phrases, pourcentage,
+                       rangs, tableau_ratios, vigilance)
 from app.graphiques import series
 from app.export_pdf import exporter
 from src.agents.collecteur import lire_sources
@@ -223,6 +225,11 @@ def onglet_graphiques() -> None:
     graphiques = series(lignes, EXERCICE, avec_precedent=not seul)
     st.caption(f"Valeurs des ratios, exercice {EXERCICE}"
                + ("" if seul else f" (gris : {EXERCICE - 1}, noir : {EXERCICE})") + ".")
+    tracer(graphiques, seul)
+
+
+def tracer(graphiques: list[dict], seul: bool) -> None:
+    """Un diagramme en barres par ratio, deux par ligne."""
     for rang in range(0, len(graphiques), 2):
         for colonne, graphique in zip(st.columns(2), graphiques[rang:rang + 2]):
             with colonne:
@@ -232,6 +239,64 @@ def onglet_graphiques() -> None:
                      for a in graphique["annees"]})
                 st.bar_chart(tableau, color=["#000000"] if seul else ["#b5b5b5", "#000000"],
                              height=220, stack=False)
+
+
+def onglet_fiche() -> None:
+    """Fiche d'une société : tout vient du dataset et des ratios, rien du LLM."""
+    secteur, societes = st.session_state["secteur"], st.session_state["societes"]
+    seul, unique = st.session_state["seul"], st.session_state["unique"]
+    profil = SECTEURS[secteur]
+    societe = st.selectbox("Société", societes, format_func=lambda s: noms(s)[0],
+                           key="fiche_societe", label_visibility="collapsed")
+    avec_precedent = not seul
+    ratios = [l for l in lire_ratios(profil.ratios) if l["societe"] in societes]
+    position = {} if unique else rangs(ratios, societes, EXERCICE)
+    liens = liens_ammc(secteur)
+    dossier = next(d for d, s in profil.societes.items() if s == societe)
+
+    st.subheader(noms(societe)[0])
+    st.caption(f"{profil.libelle} · exercice {EXERCICE}"
+               + (f" comparé à {EXERCICE - 1}" if avec_precedent else ""))
+    with st.container(horizontal=True):
+        for document, adresse in liens.items():
+            if document.startswith(f"{dossier}/"):
+                st.link_button(f"Rapport {document[len(dossier) + 1:-4]} sur l'AMMC", adresse)
+
+    cles = chiffres_cles(lire_dataset(profil.donnees), secteur, societe, EXERCICE, avec_precedent)
+    for colonne, cle in zip(st.columns(len(cles) or 1), cles):
+        with colonne.container(border=True):
+            st.metric(cle["libelle"], nombre(cle["valeur"]),
+                      pourcentage(cle["variation"]) if cle["variation"] is not None else None,
+                      delta_color="off")
+            document, page = cle["source"]
+            st.caption(f"{cle['unite']} · " + (f"[{document} p.{page}]({liens[document]}#page={page})"
+                                               if document in liens else f"{document} p.{page}"))
+    constats = phrases(ratios, societe, EXERCICE, position, avec_precedent)
+    if constats:
+        st.markdown("\n".join(f"- {c}" for c in constats))
+
+    st.markdown("**Ratios**")
+    tableau = tableau_ratios(ratios, societe, EXERCICE, position, avec_precedent)
+    colonnes = {"libelle": "Ratio", "precedent": str(EXERCICE - 1), "valeur": str(EXERCICE),
+                "rang": "Rang (du plus élevé au plus bas)"}
+    if not avec_precedent:
+        colonnes.pop("precedent")
+    if not position:
+        colonnes.pop("rang")
+    st.table(pd.DataFrame([{n: l[c] or "n.d." for c, n in colonnes.items()} for l in tableau]))
+    if not position and not unique:
+        st.caption(f"Pas de rang : il faut au moins {RANG_MIN} sociétés dans l'analyse.")
+
+    st.markdown("**Évolution des ratios**" if avec_precedent else "**Ratios de l'exercice**")
+    tracer(series([l for l in ratios if l["societe"] == societe], EXERCICE, avec_precedent),
+           not avec_precedent)
+
+    notes = vigilance(profil.precautions, societe)
+    if notes:
+        st.markdown("**Points de vigilance**")
+        st.markdown("\n".join(f"- {n}" for n in notes))
+    st.caption("Chiffres extraits des rapports publics et calculés par du code, sans LLM. "
+               "Analyse informative, pas un conseil en investissement.")
 
 
 def onglet_sources() -> None:
@@ -287,10 +352,13 @@ def ecran_resultat() -> None:
         aller("menu")
     for alerte in st.session_state.get("alertes", []):
         st.warning(alerte)
-    note, graphiques, sources = st.tabs(["Analyse de la société" if st.session_state["unique"] else "Note comparative",
-                                   "Graphiques", "Ratios et sources"])
+    note, fiche, graphiques, sources = st.tabs(
+        ["Analyse de la société" if st.session_state["unique"] else "Note comparative",
+         "Fiche société", "Graphiques", "Ratios et sources"])
     with note:
         onglet_note()
+    with fiche:
+        onglet_fiche()
     with graphiques:
         onglet_graphiques()
     with sources:
