@@ -120,7 +120,7 @@ def test_constats_valides_gardes_apres_trois_essais():
 def test_rapport_manquant_arrete_avant_tout():
     suite = []
     graphe = construire_graphe(lambda c, e: suite.append(c), donnees,
-                               collecter=lambda: ["CIH/2025.pdf : 3 échecs"],
+                               collecter=lambda societes: ["CIH/2025.pdf : 3 échecs"],
                                parser=lambda: suite.append("parser"))
     etat = graphe.invoke({"exercice": 2025})
     assert suite == [] and etat["note"] == ""
@@ -136,7 +136,7 @@ def test_ordre_de_la_preparation_et_indexation_en_panne():
 
     graphe = construire_graphe(
         lambda c, e: BON, donnees,
-        collecter=lambda: suite.append("collecter") or [],
+        collecter=lambda societes: suite.append("collecter") or [],
         parser=lambda: suite.append("parser") or [], indexer=indexer)
     etat = graphe.invoke({"exercice": 2025})
     assert suite == ["collecter", "parser", "indexer"]
@@ -208,3 +208,12 @@ def test_pdf_d_une_societe_sans_phrase_de_comparaison():
     assert "Cette analyse porte sur CIH, entre les exercices 2024 et 2025" in texte
     assert "compare" not in texte.split("Ratios de la société")[0]
     assert "Sociétés :" not in texte
+
+
+def test_la_collecte_ne_recoit_que_les_societes_choisies():
+    recues = []
+    graphe = construire_graphe(lambda c, e: BON, lambda: donnees(),
+                               collecter=lambda societes: recues.append(societes) or [])
+    graphe.invoke({"exercice": 2025, "societes": ["CIH Bank"]})
+    graphe.invoke({"exercice": 2025})
+    assert recues == [["CIH Bank"], None]  # sans choix, tout le secteur

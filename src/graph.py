@@ -64,7 +64,7 @@ def construire_graphe(
     chercher: analyste.Recherche | None = None,
     lire_rapports: analyste.Lecture | None = None,
     themes_repris: Callable[[str, int], dict] | None = None,
-    collecter: Callable[[], list[str]] | None = None,
+    collecter: Callable[[list[str] | None], list[str]] | None = None,  # reçoit les sociétés choisies
     parser: Callable[[], list[str]] | None = None,
     indexer: Callable[[], None] | None = None,
     secteur: str = "banque",
@@ -78,7 +78,8 @@ def construire_graphe(
 
     # préparation : sans fonction fournie, l'étape ne fait rien
     def etape_collecter(etat: Etat) -> Etat:
-        return {"erreurs": collecter() if collecter else [], "essais": 0, "alertes": []}
+        erreurs = collecter(etat.get("societes")) if collecter else []
+        return {"erreurs": erreurs, "essais": 0, "alertes": []}
 
     def etape_parser(etat: Etat) -> Etat:
         return {"erreurs": parser() if parser else []}
@@ -252,7 +253,7 @@ def preparation(secteur: str = "banque") -> dict:
     profil = SECTEURS[secteur]
     return {"secteur": secteur, "chercher": analyste.retrouver,
             "lire_rapports": analyste.lire_rapports, "themes_repris": stabilite.themes_repris,
-            "collecter": lambda: collecteur.lancer(profil.sources), "parser": profil.parser,
+            "collecter": lambda societes: collecteur.lancer(profil.sources, societes), "parser": profil.parser,
             "indexer": lambda: index.main(profil.rapports, profil.societes)}
 
 
