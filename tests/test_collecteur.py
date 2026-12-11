@@ -1,8 +1,12 @@
 """Collecteur testé avec un faux téléchargement : aucun accès réseau."""
 
+from pathlib import Path
+
 import pytest
 
-from src.agents.collecteur import ESSAIS_MAX, Source, collecter, lire_sources
+from src.agents import collecteur
+from src.agents.collecteur import (ESSAIS_MAX, Source, collecter, lire_sources,
+                                    listes_a_collecter)
 
 PDF = b"%PDF-1.7 contenu"
 SOURCE = Source("CIH Bank", 2025, "data/raw/banque/CIH/2025.pdf", len(PDF),
@@ -64,3 +68,39 @@ def test_chemin_hors_du_dossier_refuse(tmp_path):
     liste.write_text("| A | 2025 | data/raw/../../x.pdf | 1 | https://x.test/a |", "utf-8")
     with pytest.raises(ValueError):
         lire_sources(liste)
+
+
+def test_listes_par_secteur():
+    assert [l.name for l in listes_a_collecter()] == ["sources_banque.md"]  # défaut : banques
+    assert [l.name for l in listes_a_collecter("btp")] == ["sources_btp.md"]
+    assert [l.name for l in listes_a_collecter("tous")] == ["sources_banque.md", "sources_btp.md"]
+    with pytest.raises(ValueError):
+        listes_a_collecter("immobilier")
+
+
+def test_ligne_de_commande_collecte_le_secteur_demande(monkeypatch):
+    listes = []
+    monkeypatch.setattr(collecteur, "lancer", lambda liste: listes.append(liste.name) or [])
+    assert collecteur.main([]) == 0 and listes == ["sources_banque.md"]
+    listes.clear()
+    assert collecteur.main(["--secteur", "tous"]) == 0
+    assert listes == ["sources_banque.md", "sources_btp.md"]
+    monkeypatch.setattr(collecteur, "lancer", lambda liste: ["rapport manquant"])
+    assert collecteur.main(["--secteur", "btp"]) == 1  # une alerte donne un code d'erreur
+
+
+def test_lancer_ne_telecharge_que_les_societes_choisies(monkeypatch):
+    liste = Path("data/sources_btp.md")
+    demandees = []
+    monkeypatch.setattr(collecteur, "collecter",
+                        lambda sources: demandees.append([s.fichier for s in sources]) or ([], []))
+    assert collecteur.lancer(liste, ["TGCC"]) == []
+    assert len(demandees[0]) == 2 and all("tgcc" in f for f in demandees[0])  # 2024 et 2025
+    collecteur.lancer(liste)  # sans choix : les six rapports
+    assert len(demandees[1]) == 6
+
+
+def test_societe_absente_de_la_liste_donne_une_alerte(monkeypatch):
+    monkeypatch.setattr(collecteur, "collecter", lambda sources: ([], []))
+    alertes = collecteur.lancer(Path("data/sources_btp.md"), ["CIH Bank"])
+    assert alertes == ["CIH Bank : aucun rapport dans sources_btp.md"]

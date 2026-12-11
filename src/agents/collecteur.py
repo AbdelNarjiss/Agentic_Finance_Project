@@ -1,6 +1,6 @@
 """Collecteur : récupère les rapports publics listés dans data/sources_*.md.
 
-Usage : python -m src.agents.collecteur
+Usage : python -m src.agents.collecteur [--secteur banque|btp|tous]   (banque par défaut)
 Il ne télécharge que les adresses de la liste, une à la fois, n'explore aucun
 site et n'écrase jamais un fichier existant. Un PDF déjà présent n'est pas
 retéléchargé. Code déterministe, sans LLM.
@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Callable
 
 SOURCES = Path("data/sources_banque.md")
+LISTES = {"banque": SOURCES, "btp": Path("data/sources_btp.md")}
 ESSAIS_MAX = 3
 PAUSE = 2  # secondes entre deux requêtes
 # | société | exercice | data/raw/....pdf | taille en octets | https://... |
@@ -90,17 +91,47 @@ def collecter(sources: list[Source], racine: Path = Path("."),
     return nouveaux, alertes
 
 
-def lancer(liste: Path = SOURCES) -> list[str]:
-    """Collecte les rapports de la liste et retourne les alertes."""
+def lancer(liste: Path = SOURCES, societes: list[str] | None = None) -> list[str]:
+    """Collecte les rapports de la liste et retourne les alertes.
+
+    Avec `societes`, seuls les rapports de ces sociétés sont téléchargés.
+    """
     sources = lire_sources(liste)
-    nouveaux, alertes = collecter(sources)
+    alertes = []
+    if societes:
+        connues = {s.societe for s in sources}
+        alertes = [f"{societe} : aucun rapport dans {liste.name}"
+                   for societe in societes if societe not in connues]
+        sources = [s for s in sources if s.societe in societes]
+    nouveaux, alertes_collecte = collecter(sources)
     print(f"Collecte : {len(sources)} rapports listés, {len(nouveaux)} téléchargés")
-    return alertes
+    return alertes + alertes_collecte
+
+
+def listes_a_collecter(secteur: str = "banque") -> list[Path]:
+    """Listes d'adresses du secteur demandé ; « tous » donne celles des deux secteurs."""
+    if secteur == "tous":
+        return list(LISTES.values())
+    if secteur not in LISTES:
+        raise ValueError(f"secteur inconnu : {secteur} (banque, btp ou tous)")
+    return [LISTES[secteur]]
+
+
+def main(arguments: list[str] | None = None) -> int:
+    """Ligne de commande : retourne 1 s'il y a une alerte, 0 sinon."""
+    import argparse
+
+    analyseur = argparse.ArgumentParser(description="Téléchargement des rapports publics")
+    analyseur.add_argument("--secteur", choices=[*LISTES, "tous"], default="banque")
+    options = analyseur.parse_args(arguments)
+    problemes: list[str] = []
+    for liste in listes_a_collecter(options.secteur):
+        problemes += lancer(liste)
+    for probleme in problemes:
+        print("ALERTE :", probleme)
+    return 1 if problemes else 0
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    problemes = lancer()
-    for probleme in problemes:
-        print("ALERTE :", probleme)
-    sys.exit(1 if problemes else 0)
+    sys.exit(main())
