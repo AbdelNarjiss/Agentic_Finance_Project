@@ -13,6 +13,7 @@ Les nœuds appellent des fonctions testées ; aucune logique métier ici.
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from typing import Callable, TypedDict
@@ -37,6 +38,7 @@ ESSAIS_MAX = 3
 class Etat(TypedDict, total=False):
     exercice: int
     societes: list[str]  # comparaison limitée à celles-ci ; toutes si absent
+    unique: bool  # une seule société, évolution entre N-1 et N
     seul: bool  # exercice N uniquement : ni N-1, ni analyse de l'évolution du texte
     lignes: list[LigneFinanciere]
     faits: list[Fait]
@@ -113,10 +115,14 @@ def construire_graphe(
             return {"erreurs": [f"aucune donnée pour l'exercice {etat['exercice']}"]}
         return {"faits": faits, "manquants": manquants}
 
+    def une_societe(etat: Etat) -> bool:
+        """Mode demandé « une société » : évolution entre N-1 et N, sans comparaison."""
+        return bool(etat.get("unique")) and len({f.societe for f in etat["faits"]}) == 1
+
     def rediger(etat: Etat) -> Etat:
         consigne = construire_consigne(
             etat["faits"], etat["exercice"], etat["erreurs"], etat["brouillon"],
-            profil.pluriel, profil.singulier, etat.get("seul", False))
+            profil.pluriel, profil.singulier, etat.get("seul", False), une_societe(etat))
         essai = etat["essais"] + 1
         try:
             return {"brouillon": generer(consigne, essai), "essais": essai}
@@ -125,7 +131,7 @@ def construire_graphe(
 
     def verifier(etat: Etat) -> Etat:
         return {"erreurs": verifier_note(etat["brouillon"], etat["faits"], etat["exercice"],
-                                        etat.get("seul", False))}
+                                        etat.get("seul", False), une_societe(etat))}
 
     def a_analyser(etat: Etat) -> list[str]:
         societes = {f.societe for f in etat["faits"] if f.exercice == etat["exercice"]}
@@ -189,7 +195,7 @@ def construire_graphe(
         return {"alertes": alertes, "note": assembler(
             etat["brouillon"], etat["faits"], etat["exercice"], etat["manquants"],
             analyses, repris, profil.pluriel, profil.precautions,
-            etat.get("seul", False))}
+            etat.get("seul", False), une_societe(etat))}
 
     def alerter(etat: Etat) -> Etat:
         return {"note": ""}  # les erreurs restent dans l'état
@@ -255,18 +261,21 @@ def main() -> None:
     analyseur.add_argument("--exercice", type=int, default=2025)
     analyseur.add_argument("--secteur", choices=list(SECTEURS), default="banque")
     analyseur.add_argument("--seul", action="store_true", help="exercice N uniquement")
+    analyseur.add_argument("--societe", help="une seule société, évolution entre N-1 et N")
     options = analyseur.parse_args()
     exercice = options.exercice
 
     sys.stdout.reconfigure(encoding="utf-8")
     etat = construire_graphe(**preparation(options.secteur)).invoke(
-        {"exercice": exercice, "seul": options.seul})
+        {"exercice": exercice, "seul": options.seul, "unique": bool(options.societe),
+         **({"societes": [options.societe]} if options.societe else {})})
     if not etat["note"]:
         print(f"ALERTE : aucune note produite (essais : {etat['essais']})")
         for erreur in etat["erreurs"]:
             print(" -", erreur)
         sys.exit(1)
-    sortie = Path(f"data/processed/note_{options.secteur}_{exercice}"
+    nom = "_" + re.sub(r"[^a-z0-9]+", "_", options.societe.lower()) if options.societe else ""
+    sortie = Path(f"data/processed/note_{options.secteur}_{exercice}{nom}"
                   f"{'_seul' if options.seul else ''}.md")
     profil = SECTEURS[options.secteur]
     liens = adresses_par_document(profil.sources, profil.rapports)
