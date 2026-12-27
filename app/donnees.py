@@ -159,7 +159,8 @@ def image_page_surlignee(document: str, page: int, valeurs: tuple[float, ...],
     """Page en PNG avec les valeurs entourées ; {valeur : nombre d'occurrences surlignées}."""
     base = image_page(document, page, racine)
     comptes: dict[float, int] = {}
-    image = Image.open(io.BytesIO(base)).convert("RGBA")
+    # image RGB et dessin RGBA : le jaune est mélangé, le chiffre reste lisible
+    image = Image.open(io.BytesIO(base)).convert("RGB")
     calque = ImageDraw.Draw(image, "RGBA")
     for valeur in dict.fromkeys(valeurs):
         try:
@@ -173,5 +174,5 @@ def image_page_surlignee(document: str, page: int, valeurs: tuple[float, ...],
                              fill=(255, 225, 0, 110), outline=(0, 0, 0, 255), width=2)
         comptes[valeur] = len(zones)
     sortie = io.BytesIO()
-    image.convert("RGB").save(sortie, format="PNG")
+    image.save(sortie, format="PNG")
     return sortie.getvalue(), comptes
