@@ -1,7 +1,7 @@
 # Structure du rapport
 
 Sujet n°36 : note comparative de sociétés cotées à la Bourse de Casablanca, produite par un
-système d'agents à partir de rapports financiers publics. À rendre le 12 décembre 2026.
+système d'agents à partir de rapports financiers publics. À rendre le 27 décembre 2026.
 
 **Longueur visée :** 20 à 25 pages hors annexes. Style sobre, noir sur blanc, schémas simples.
 **Règle d'écriture :** chaque chiffre cité dans le rapport vient du dépôt (dataset, tests,
@@ -20,7 +20,7 @@ Les cases `[à compléter]` sont des éléments que seul le binôme peut fournir
 
 ## 1. Introduction (1,5 page)
 
-- **Contexte :** les rapports financiers sont publics mais longs (200 à 300 pages) et
+- **Contexte :** les rapports financiers sont publics mais longs (80 à 225 pages) et
   difficiles à comparer.
 - **Problème :** comment produire une note comparative fiable, alors qu'un LLM peut inventer
   des chiffres ?
@@ -119,7 +119,7 @@ Les cases `[à compléter]` sont des éléments que seul le binôme peut fournir
 
 ## 9. Évaluation et résultats (3 pages)
 
-- **Tests automatiques :** 192 tests (extraction, cohérence, ratios, agents, graphe, interface).
+- **Tests automatiques :** 197 tests (extraction, cohérence, ratios, agents, graphe, interface).
 - **Notes produites :** extraits de la note banque 2025 et de la note BTP 2025
   (`data/processed/note_banque_2025.md`, `note_btp_2025.md`).
 - **Qualité de l'extraction :** contrôles de cohérence, voir section 5.
@@ -172,4 +172,4 @@ investissement ».
 
 - **11 décembre, avant la soirée :** premier jet complet de toutes les sections.
 - **11 décembre, soirée :** relecture croisée, captures finales, vérification des chiffres cités.
-- **12 décembre :** remise.
+- **27 décembre :** remise.

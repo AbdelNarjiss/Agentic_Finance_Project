@@ -200,7 +200,7 @@ notebooks/       test de faisabilité de l'extraction PDF
 
 ## Rapport et présentation
 
-Livrables à rendre le **12 décembre 2026**. Tout ce qu'il faut pour les préparer est dans `docs/` :
+Livrables à rendre le **27 décembre 2026**. Tout ce qu'il faut pour les préparer est dans `docs/` :
 
 | Document | Contenu |
 |---|---|

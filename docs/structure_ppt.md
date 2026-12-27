@@ -1,20 +1,35 @@
 # Structure de la présentation (PPT)
 
-**Durée visée :** 12 à 15 minutes de présentation + démonstration, puis questions.
-`[à adapter à la durée donnée par l'encadrant]`
+**Durée :** 30 minutes par groupe : 20 minutes de présentation (démonstration comprise), puis
+10 minutes de discussion avec l'encadrant.
 **Style :** sobre, noir sur blanc, un message par diapositive, peu de texte, beaucoup de
 schémas et de captures. Une seule couleur d'accent maximum.
+
+---
+
+## Minutage (20 minutes)
+
+| Diapositives | Contenu | Durée |
+|---|---|---|
+| 1 à 4 | Titre, problème, idée, périmètre | 3 min 30 |
+| 5 | Architecture | 2 min |
+| 6 et 7 | Extraction et ratios | 2 min 30 |
+| 8 | Rédacteur et vérificateur | 2 min |
+| 9 | Analyse de texte (RAG) | 1 min 30 |
+| 10 | Démonstration | 5 min |
+| 11 à 15 | Modes, résultats, limites, perspectives, conclusion | 3 min 30 |
+| **Total** | | **20 min** |
 
 ---
 
 ## Diapositives
 
 ### 1. Titre
-Sujet n°36, noms, master IA (FSBM), date. Une phrase : « Une note comparative de sociétés
+Titre : « Analyse et synthèse comparative de rapports financiers ». Sujet n°36, noms (Ali Ouarrirh, Abdelkarim Narjiss), master IA (FSBM), date. Une phrase : « Une note comparative de sociétés
 cotées, où chaque chiffre est vérifiable. »
 
 ### 2. Le problème
-- Rapports financiers publics de 200 à 300 pages, difficiles à comparer.
+- Rapports financiers publics de 80 à 225 pages, difficiles à comparer.
 - Un LLM seul peut inventer des chiffres.
 - **Question :** comment obtenir une note fiable ?
 *Visuel : deux colonnes « rapport brut » et « note attendue ».*
@@ -65,7 +80,7 @@ deux exercices. Fiche société en une page.
 *Visuel : captures des trois modes.*
 
 ### 12. Résultats et fiabilité
-- 192 tests automatiques.
+- 197 tests automatiques.
 - 0 écart de cohérence sur le dataset BTP (156 lignes), N-1 recoupé entre rapports.
 - Contrôles comptables bloquants : pas de note si le dataset a un écart.
   **N'afficher que des chiffres réellement mesurés ; ne pas parler de taux de précision.**
@@ -87,7 +102,7 @@ Une phrase de synthèse, puis « Merci, questions ».
 
 ---
 
-## Scénario de démonstration (3 à 4 minutes)
+## Scénario de démonstration (5 minutes)
 
 À préparer et **pré-lancer la veille** pour que les réponses du LLM soient en cache et que la
 démo ne dépende pas du quota.
@@ -115,15 +130,20 @@ démo ne dépende pas du quota.
 
 ## Répartition de l'oral (proposition)
 
-| Diapositives | Qui |
-|---|---|
-| 1 à 4 | Abdo |
-| 5 à 9 | Ali |
-| 10 (démonstration) | Ali |
-| 11 à 15 | à deux |
+| Diapositives | Qui | Durée |
+|---|---|---|
+| 1 à 4 | Abdo | 3 min 30 |
+| 5 | Ali | 2 min |
+| 6 et 7 | Abdo | 2 min 30 |
+| 8 et 9 | Ali | 3 min 30 |
+| 10 (démonstration) | Ali | 5 min |
+| 11 à 15 | Abdo | 3 min 30 |
+
+Total : Abdo 9 min 30, Ali 10 min 30.
 
 ## Échéancier
 
-- **11 décembre, avant la soirée :** diapositives complètes, images et captures intégrées.
-- **11 décembre, soirée :** répétition chronométrée, vérification des chiffres affichés.
-- **12 décembre :** remise.
+- **26 décembre :** diapositives complètes, images et captures intégrées.
+- **27 décembre, avant 18:00 :** répétition chronométrée (20 minutes), vérification des chiffres
+  affichés, analyses de la démonstration pré-lancées.
+- **27 décembre, 23:00 :** dépôt (dernier délai ; viser 21:00 pour garder une marge).
